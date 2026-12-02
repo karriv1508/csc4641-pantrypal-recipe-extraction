@@ -6,8 +6,12 @@ Examples
   python predict.py --model crf "1 (15 oz) can black beans, drained"
   echo "salt and pepper to taste" | python predict.py --json
   python predict.py --recipes data_processed/scraped_clean.jsonl --out results/12types/scraped_predictions.jsonl
+  python predict.py --compare "3-4 boneless skinless chicken thighs, cut into bite-size pieces"
+  python predict.py --url https://pinchofyum.com/banana-bread-muffins --scale 2
+  python predict.py --html samples/scraped_raw_scraped-pinchofyum-0000.html   # offline copy of a page
 
 Models: roberta (default, fine-tuned RoBERTa-base), crf (baseline), rules (baseline).
+--compare runs all three models on the same lines and prints them side by side.
 """
 import argparse
 import json
@@ -70,6 +74,56 @@ def show(rec, words, tags, factor):
     print()
 
 
+def compare(lines, model_path=None):
+    """Run every available model on the same lines and print their tags and fields side by side."""
+    taggers = []
+    for name in ("rules", "crf", "roberta"):
+        try:
+            taggers.append(load_tagger(name, model_path if name == "roberta" else None))
+        except (OSError, IOError, ImportError) as e:
+            print(f"({name} skipped: {type(e).__name__}; see README, Saved RoBERTa model)\n")
+    results = [run(t, lines) for t in taggers]
+    for k, line in enumerate(lines):
+        print(line)
+        for t, recs in zip(taggers, results):
+            rec, words, tags = recs[k]
+            marked, i = [], 0
+            for typ, a, b in spans(tags) + [(None, len(words), len(words))]:
+                marked += words[i:a]
+                if typ:
+                    marked.append(f"[{detok(words[a:b])}]{SHORT.get(typ, typ)}")
+                i = b
+            q = rec["quantity"]
+            amount = "-" if not q else (q["text"] or "1")
+            print(f"  {t.name:8s} {' '.join(marked)}")
+            print(f"  {'':8s} -> item: {rec['ingredient'] or '(none)'} | amount: {amount}"
+                  f" | unit: {rec['unit'] or '-'}"
+                  + (f" | package: {rec['package']['quantity']:g} {rec['package']['unit']}" if rec["package"] else "")
+                  + (f" | prep: {', '.join(rec['preparation'])}" if rec["preparation"] else ""))
+        print()
+
+
+def recipe_lines(url=None, html_path=None):
+    """Title and ingredient lines of one recipe page (schema.org data, read by recipe-scrapers)."""
+    from recipe_scrapers import scrape_html
+    if html_path:
+        html = Path(html_path).read_text(encoding="utf-8")
+    else:
+        import requests
+        html = requests.get(url, timeout=30, headers={"User-Agent": "MSOE-CSC4641-student-project"}).text
+    sc = scrape_html(html, org_url=url or "https://example.com/", supported_only=False)
+    return sc.title(), [x for x in sc.ingredients() if x.strip()]
+
+
+def read_lines(a):
+    """Ingredient lines from the command line, a page (--url/--html), a file, or stdin."""
+    if a.lines:
+        return a.lines
+    if a.file:
+        return [l.rstrip("\n") for l in open(a.file, encoding="utf-8")]
+    return [l.rstrip("\n") for l in sys.stdin]
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("lines", nargs="*", help="ingredient lines (reads stdin if none and no --file)")
@@ -80,7 +134,18 @@ def main():
     ap.add_argument("--model-path", help="override the saved model location")
     ap.add_argument("--json", action="store_true", help="print one JSON record per line instead of a table")
     ap.add_argument("--scale", type=float, default=1.0, help="also show amounts scaled by this factor")
+    ap.add_argument("--compare", action="store_true", help="run rules, CRF, and RoBERTa side by side")
+    ap.add_argument("--url", help="a recipe web page: extract every ingredient line on it")
+    ap.add_argument("--html", help="a saved recipe page (offline version of --url)")
     a = ap.parse_args()
+
+    if a.url or a.html:
+        title, page_lines = recipe_lines(a.url, a.html)
+        print(f"Recipe: {title}  ({len(page_lines)} ingredient lines)\n")
+        a.lines = page_lines
+    if a.compare:
+        compare([l for l in read_lines(a) if l.strip()], a.model_path)
+        return
 
     t0 = time.time()
     tagger = load_tagger(a.model, a.model_path)
@@ -108,13 +173,7 @@ def main():
             print(f"  {k:17s} {v:5d}  ({100 * v / n:.1f}%)")
         return
 
-    if a.file:
-        lines = [l.rstrip("\n") for l in open(a.file, encoding="utf-8")]
-    elif a.lines:
-        lines = a.lines
-    else:
-        lines = [l.rstrip("\n") for l in sys.stdin]
-    lines = [l for l in lines if l.strip()]
+    lines = [l for l in read_lines(a) if l.strip()]
     for rec, words, tags in run(tagger, lines):
         if a.json:
             if a.scale != 1:

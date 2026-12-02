@@ -46,7 +46,7 @@ Seeded (4641), so re-running gives the same subset and splits. Log: data_clean_l
 **Self-scraped (scripts/scrape_recipes.py)**
 1. 120 recent Pinch of Yum recipes (1,515 ingredient lines), robots.txt checked, 1.5 s between requests.
 2. schema.org ingredient lists cleaned with the same `clean_line`, saved in RecipeNLG's schema (`data_processed/scraped_clean.jsonl`).
-3. 12 recipes (151 lines, drawn with `random.Random(4641)`) were hand-labeled as the cross-site test set: `data/eval/scraped_annotations.txt` -> `scripts/build_scraped_eval.py` -> `data/eval/scraped_gold.jsonl` (and `eval/pinchofyum_gold.jsonl` for `scripts/evaluate.py`). None of the scraped recipes are used for training or tuning.
+3. 12 recipes (151 lines, drawn with `random.Random(4641)`) were hand-labeled as the cross-site test set: `data/eval/scraped_annotations.txt` -> `scripts/build_scraped_eval.py` -> `data/eval/scraped_gold.jsonl`. None of the scraped recipes are used for training or tuning.
 
 ## Planned (not yet done)
 - Silver-label recipenlg_subset with a model trained on the TASTEset train split, if the learning curve says more data helps.

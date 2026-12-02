@@ -23,6 +23,10 @@ models/distilbert-tasteset/
 *.zip
 # small files that are part of the submission (the rules above ignore *.jsonl and *.csv)
 !data/eval/*.jsonl
-!eval/*.jsonl
 !results/**/*.jsonl
 !results/*.csv
+
+# IDE settings
+.idea/
+.vscode/
+.pytest_cache/

@@ -1,0 +1,11 @@
+[project]
+name = "pantrypal-recipe-extraction"
+version = "1.0.0"
+description = "Recipe ingredient information extraction (CSC 4641 NLP final project, MSOE)"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "scripts", "tests"]
+addopts = "-q"
+filterwarnings = ["ignore::FutureWarning", "ignore::DeprecationWarning", "ignore::UserWarning"]
