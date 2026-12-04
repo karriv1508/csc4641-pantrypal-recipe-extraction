@@ -4,7 +4,7 @@
   python run_pipeline.py --train-roberta # also retrain RoBERTa (about 1 hour on a 2-core CPU;
                                          # needs: pip install -r requirements-train.txt)
 
-Without --train-roberta it uses the saved model in models/roberta-tasteset (see PROTOTYPE.md).
+Without --train-roberta it uses the saved model in models/roberta-tasteset (see README).
 Steps whose inputs are missing are skipped with a message instead of failing.
 """
 import argparse
@@ -53,14 +53,15 @@ def main():
     have_roberta = any((ROOT / p).exists() for p in ("models/roberta-tasteset/model", "models/roberta/model-best"))
     models = ["rules", "crf"] + (["roberta"] if have_roberta else [])
     if "roberta" not in models:
-        print("\n(no models/roberta-tasteset: evaluating the baselines only; see PROTOTYPE.md to get the model)")
+        print("\n(no models/roberta-tasteset: evaluating the baselines only; see README, Saved RoBERTa model)")
     step("7. Evaluate on TASTEset test, unseen-line subset, and scraped cross-site set",
          ["scripts/evaluate_12types.py", "--models", *models])
     step("8. Run the best available model over all scraped recipes",
          ["predict.py", "--model", models[-1], "--recipes", "data_processed/scraped_clean.jsonl",
           "--out", f"results/12types/scraped_predictions_{models[-1]}.jsonl"],
          need=["data_processed/scraped_clean.jsonl"])
-    print("\nDone. Tables: results/12types/metrics.md")
+    step("9. Graphs for the paper and the slides -> docs/images/", ["scripts/make_graphs.py"])
+    print("\nDone. Tables: results/12types/metrics.md   Graphs: docs/images/")
 
 
 if __name__ == "__main__":
