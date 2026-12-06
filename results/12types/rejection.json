@@ -1,0 +1,2796 @@
+{
+ "rules": {
+  "non_ingredient_lines": 209,
+  "false_accepts": 203,
+  "false_accept_rate": 0.9713,
+  "silent_accepts": 175,
+  "silent_accept_rate": 0.8373,
+  "by_category": {
+   "heading": {
+    "lines": 29,
+    "false_accepts": 25
+   },
+   "instruction": {
+    "lines": 17,
+    "false_accepts": 17
+   },
+   "page-text": {
+    "lines": 152,
+    "false_accepts": 150
+   },
+   "recipe-card": {
+    "lines": 11,
+    "false_accepts": 11
+   }
+  },
+  "accepted_lines": [
+   {
+    "category": "heading",
+    "text": "Prep",
+    "ingredient": "Prep",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Preheat the oven to 350 degrees.",
+    "ingredient": "Preheat",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Spray a muffin tin with avocado oil.",
+    "ingredient": "Spray",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Blend",
+    "ingredient": "Blend",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Add ingredients to the blender in order, but leave out the apples for now.",
+    "ingredient": "Add ingredients",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Blend in short bursts until it starts to move (you may need to help it along initially).",
+    "ingredient": "Blend",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Once it gets going, blend for 15-20 seconds, until mostly smooth.",
+    "ingredient": "Once",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "There should still be some flecks of texture, similar to a bran muffin batter.",
+    "ingredient": "There should still",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.",
+    "ingredient": "Add",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Streusel",
+    "ingredient": "Streusel",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.",
+    "ingredient": "Mix",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "(The batter can rest for 10 minutes during this time.)",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Assemble",
+    "ingredient": "Assemble",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.",
+    "ingredient": "Pour batter",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Add a spoonful of streusel on each one.",
+    "ingredient": "Add",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "(I typically get 16-17 muffins from this recipe, so I bake in two batches.)",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Bake for 16-18 minutes, until the tops spring back when gently pressed.",
+    "ingredient": "Bake",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Cool for 10-15 minutes so they are easier to remove from the pan.",
+    "ingredient": "Cool",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "I love eating these warm with a shmear of butter!",
+    "ingredient": "love eating these",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Storing",
+    "ingredient": "Storing",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "I put them in a ziplock bag and keep them in the freezer or fridge.",
+    "ingredient": "put",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "To reheat, I pop them in the microwave for 30 seconds (from fridge) or 60 seconds (from frozen).",
+    "ingredient": "reheat",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Home",
+    "ingredient": "Home",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Recipes",
+    "ingredient": "Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Start Here",
+    "ingredient": "Start Here",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Apple Streusel Meal Prep Muffins",
+    "ingredient": "Apple Streusel Meal Prep Muffins",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Super wholesome, loaded with streusel, and ideal for meal prep!",
+    "ingredient": "Super wholesome",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "My kids love them!",
+    "ingredient": "kids love",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Published by Lindsay Ostrom on October 9, 2026",
+    "ingredient": "Published by Lindsay Ostrom",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "These Are What I've Been Eating For Breakfast Every Day",
+    "ingredient": "These",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "YUM these little meal prep apple muffins have been such a treat for my mornings!",
+    "ingredient": "YUM these little meal prep apple muffins have been",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Open windows!",
+    "ingredient": "Open windows",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Crisp fall air!",
+    "ingredient": "Crisp fall air",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Hot coffee!",
+    "ingredient": "coffee",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!",
+    "ingredient": "apple",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "It's what I'm doing every day right now, and it's my dream life.",
+    "ingredient": "It's what I'm doing every day right now",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.",
+    "ingredient": "threw",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!",
+    "ingredient": "I've been packing",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I also bring them for a car snack after school pick up.",
+    "ingredient": "also bring",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.",
+    "ingredient": "kids honestly eat",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Hope you love them!",
+    "ingredient": "Hope",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Just Some Things I Tried and Have Opinions About",
+    "ingredient": "Just",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I don't know that anyone cares about this, but I spend too much time thinking about these things.",
+    "ingredient": "don't know",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "This recipe works best with Greek yogurt rather than regular yogurt!",
+    "ingredient": "recipe works best",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.",
+    "ingredient": "gets",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.",
+    "ingredient": "want",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "They both absorb liquid in a different way.",
+    "ingredient": "They both absorb liquid",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I just buy the Quaker old fashioned rolled oats!",
+    "ingredient": "just buy",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I did try this with grating the apples, but I prefer just throwing them into the blender at the end of blending.",
+    "ingredient": "did try",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.",
+    "ingredient": "It's easier",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!",
+    "ingredient": "Our previous muffin recipes similar",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "The streusel is optional – they're still pretty and delicious without!",
+    "ingredient": "streusel",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "The batter will bake differently the longer it sits!",
+    "ingredient": "batter",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I find he sweet spot is about 10 minutes .",
+    "ingredient": "find he",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "You may find that your second batch gets a bit more puffy than your first.",
+    "ingredient": "may find",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I typically fill the muffins 2/3 of the way full so they rise up nicely but don't completely spill over the top.",
+    "ingredient": "typically fill",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks for coming to my Ted Talk! 🙂",
+    "ingredient": "Thanks",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "5 Stars 4 Stars 3 Stars 2 Stars 1 Star",
+    "ingredient": "Stars",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "4.9 from 8 reviews",
+    "ingredient": "reviews",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Author: Lindsay",
+    "ingredient": "Author",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Total Time: 33 minutes",
+    "ingredient": "Total Time",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Yield: 16 – 18 muffins 1 x",
+    "ingredient": "Yield",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Description",
+    "ingredient": "Description",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!",
+    "ingredient": "These apple streusel meal prep muffins",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Ingredients",
+    "ingredient": "Ingredients",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Instructions",
+    "ingredient": "Instructions",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Equipment",
+    "ingredient": "Equipment",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blender",
+    "ingredient": "Blender",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Muffin Pan",
+    "ingredient": "Muffin Pan",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Prep Time: 15 minutes",
+    "ingredient": "Prep Time",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Cook Time: 18 minutes",
+    "ingredient": "Cook Time",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Category: Breakfast",
+    "ingredient": "Category",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Method: Baking",
+    "ingredient": "Method",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Cuisine: American",
+    "ingredient": "Cuisine",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Keywords: apple muffins, apple streusel muffins, meal prep muffins",
+    "ingredient": "Keywords",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Did you make this recipe?",
+    "ingredient": "Did",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I love hearing from you!",
+    "ingredient": "love hearing",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Leave a comment or rating below!",
+    "ingredient": "Leave",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "More WHolesome Fall Treats I Love",
+    "ingredient": "WHolesome Fall Treats",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Pastina Soup (Italian Penicillin)",
+    "ingredient": "Pastina Soup",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Fall Freezer Meals #2",
+    "ingredient": "Fall Freezer Meals",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I'm Lindsay and I ♡ FOOD.",
+    "ingredient": "I'm Lindsay",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I used to be a teacher, and now making food and writing about it online is my full-time job.",
+    "ingredient": "teacher",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I love talking with people about food, and I'm so glad you're here.",
+    "ingredient": "love talking",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Did you make a recipe?",
+    "ingredient": "Did",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Tag @pinchofyum on Instagram so we can find you!",
+    "ingredient": "Tag",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Leave a Reply Cancel reply",
+    "ingredient": "Leave",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Your email address will not be published.",
+    "ingredient": "email address",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Required fields are marked *",
+    "ingredient": "Required fields",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Comment *",
+    "ingredient": "Comment",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Name *",
+    "ingredient": "Name",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Email *",
+    "ingredient": "Email",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Website",
+    "ingredient": "Website",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Sign me up for recipes, please!",
+    "ingredient": "Sign me up",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "All the food, right to your inbox (and a FREE ecookbook, too!).",
+    "ingredient": "All",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "26 Comments",
+    "ingredient": "Comments",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These are really good!",
+    "ingredient": "These",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I don't own a blender so I used my food processor.",
+    "ingredient": "don't own",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I flash frozen them on a cookie sheet,then stored in a freezer bag.",
+    "ingredient": "flash",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "The next day I put two frozen muffins in the microwave and heated on high for one minute and they were perfect with a smear of butter.",
+    "ingredient": "next day",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks for another great recipe!",
+    "ingredient": "Thanks",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "As expected given all your other great recipes, these were DELICIOUS and the whole family loved them!",
+    "ingredient": "expected given all",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My intention was to freeze some but I don't think they will last that long at my house.",
+    "ingredient": "intention was",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Will definitely make again!",
+    "ingredient": "definitely make again",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "My vitamix didn't do a great job blending when I started with oats at the bottom.",
+    "ingredient": "vitamix didn't do",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I'll add the liquid ingredients first next time.",
+    "ingredient": "I'll add",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "oh, that's a good note – for the liquids to go first!",
+    "ingredient": "oh",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Just ordered the FULLSTAR chopper!",
+    "ingredient": "Just ordered",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks for the recommendation.",
+    "ingredient": "Thanks",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "So much faster to get dinner ready.",
+    "ingredient": "So much faster",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Smooch!~!",
+    "ingredient": "Smooch",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Easy and delicious!",
+    "ingredient": "Easy",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I made them with my toddler and we gobbled them up.",
+    "ingredient": "made",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂",
+    "ingredient": "lowered",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These are SO GOOD and soooo nice and easy cause of blending everything.",
+    "ingredient": "These",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.",
+    "ingredient": "coconut sugar instead",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Definitely going on the repeat list!",
+    "ingredient": "Definitely going",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Glad to hear you enjoyed them!",
+    "ingredient": "Glad",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Thank you for yet another amazing POY recipe!!",
+    "ingredient": "Thank",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.",
+    "ingredient": "Absolutely delicious",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I ate two in a row straight out of the oven, so yummy.",
+    "ingredient": "ate",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Can't wait to have one with my coffee in the morning and the rest will go in the freezer for a perfect breakfast-on-the-go for my daughter who has an hour bus ride to college very early.",
+    "ingredient": "Can't wait",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.",
+    "ingredient": "I've made so many POY recipes now",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I don't have a Vitamix but this definitely didn't work in my super basic blender!",
+    "ingredient": "don't have",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I ended up using my food processor with the oats first, then adding everything after.",
+    "ingredient": "ended up using",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "That worked great!",
+    "ingredient": "worked great",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Oh, thank you for the notes on using the food processor!",
+    "ingredient": "Oh",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I know others were interested in using it.",
+    "ingredient": "know others were interested",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Delightful little fall recipe!",
+    "ingredient": "Delightful little fall recipe",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Not too sweet, was great w my coffee this morning.",
+    "ingredient": "too sweet",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I used what apples I had on hand (gala)= 2.5 small ones.",
+    "ingredient": "what apples",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "My cupcake pan holds 12, so I used my mini pan w/ the extra batter and got 16 minis too.",
+    "ingredient": "cupcake pan holds",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "(Cooked those for about 12 minutes along with the big ones).",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Glad you enjoyed them!",
+    "ingredient": "Glad",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I would make these again.",
+    "ingredient": "would make these again",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "It was a little putzsy as I only have a mini blender, so I had to blend in batches.",
+    "ingredient": "was",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).",
+    "ingredient": "swapped",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Also added about .5 cup of oats to the topping to get an apple crisp topping.",
+    "ingredient": "Also",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.",
+    "ingredient": "Would love",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Love all your recipes and look forward to trying this!",
+    "ingredient": "Love all",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.",
+    "ingredient": "Lauren",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My family still loved them and they were worth making.",
+    "ingredient": "family still loved",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.",
+    "ingredient": "I'm guessing they would have been",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I have applesauce on hand instead of fresh apples, would that work as a substitute?",
+    "ingredient": "have applesauce",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Also curious about applesauce, if it's getting blended already!",
+    "ingredient": "Also curious",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "These are delicious!",
+    "ingredient": "These",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.",
+    "ingredient": "didn't have",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Otherwise followed the recipe as written.",
+    "ingredient": "Otherwise followed",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Supper easy to make and everyone loved them.",
+    "ingredient": "Supper easy",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Will definitely make these again.",
+    "ingredient": "definitely make these again",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These look delicious!",
+    "ingredient": "These look delicious",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Can you use sour cream instead of greek yoghurt?",
+    "ingredient": "sour cream instead",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks!",
+    "ingredient": "Thanks",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Yes!",
+    "ingredient": "Yes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Could you use food processor instead of blender?",
+    "ingredient": "Could",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Excited to try this!",
+    "ingredient": "Excited",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I used a food processor and they came out great!",
+    "ingredient": "food processor",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These sound delicious.",
+    "ingredient": "These sound delicious",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "You mentioned that you used brown sugar instead of maple syrup for this recipe.",
+    "ingredient": "mentioned",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "If I preferred to use maple syrup, what would be the recommended amount?",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I haven't tried it – I just went straight for the brown sugar to save some dollars. 🙂 And the flavor is delicious.",
+    "ingredient": "haven't tried",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "But I would like to try it, just so we know how it works with maple syrup.",
+    "ingredient": "would",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I will report back when I do!",
+    "ingredient": "report back",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "(I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Why no Costco oats?",
+    "ingredient": "Why no Costco oats",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.",
+    "ingredient": "Lindsay said",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "She also said quick oats do as well and that's why they're not recommended either.",
+    "ingredient": "She also said quick oats do",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Hi!",
+    "ingredient": "Hi",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "I'm Lindsay.",
+    "ingredient": "I'm Lindsay",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Nice to Meet You!",
+    "ingredient": "Nice",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I'm a former 4th grade teacher, now full time blogger.",
+    "ingredient": "I'm",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "My husband Bjork and I live in Minnesota.",
+    "ingredient": "husband Bjork",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Favorite things include my camera, lake days, and dark chocolate.",
+    "ingredient": "things include",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Learn More",
+    "ingredient": "Learn",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "signup for Email Updates",
+    "ingredient": "signup",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Get a Free eCookbook with our top 25 recipes.",
+    "ingredient": "Get",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Follow our 10 Year journey to Blogging Full-time",
+    "ingredient": "Follow our",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Get it Now Pinch of Yum Cookbook",
+    "ingredient": "Get",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "The eBook includes our most popular 25 recipes in a beautiful, easy to download format.",
+    "ingredient": "eBook includes our most popular",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Enter your email and we'll send it right over!",
+    "ingredient": "Enter",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Pinch of Yum",
+    "ingredient": "Pinch",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blog",
+    "ingredient": "Blog",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Recipe Index",
+    "ingredient": "Recipe Index",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blogging Resources",
+    "ingredient": "Blogging Resources",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Income Reports",
+    "ingredient": "Income Reports",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Sponsored Content",
+    "ingredient": "Sponsored Content",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Media Mentions",
+    "ingredient": "Media Mentions",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Contact",
+    "ingredient": "Contact",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Food & Recipes",
+    "ingredient": "Food",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Sugar Free January",
+    "ingredient": "Sugar Free January",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Freezer Meals 101",
+    "ingredient": "Freezer Meals",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Quick and Easy Recipes",
+    "ingredient": "Quick",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Instant Pot Recipes",
+    "ingredient": "Instant Pot Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Pasta Recipes",
+    "ingredient": "Pasta Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Vegan Recipes",
+    "ingredient": "Vegan Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Soup Recipes",
+    "ingredient": "Soup Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Taco Recipes",
+    "ingredient": "Taco Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Meal Prep Recipes",
+    "ingredient": "Meal Prep Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "2026 Pinch of Yum.",
+    "ingredient": "Yum",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "All Rights Reserved.",
+    "ingredient": "All Rights",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "A Raptive Partner Site.",
+    "ingredient": "Raptive Partner Site",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Our Other Brands",
+    "ingredient": "Our",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Privacy Policy Terms",
+    "ingredient": "Privacy Policy Terms",
+    "flagged": false
+   }
+  ],
+  "ingredient_sets": {
+   "tasteset-test": {
+    "lines": 824,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "rejected_lines": []
+   },
+   "scraped": {
+    "lines": 151,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "rejected_lines": []
+   }
+  }
+ },
+ "crf": {
+  "non_ingredient_lines": 209,
+  "false_accepts": 111,
+  "false_accept_rate": 0.5311,
+  "silent_accepts": 12,
+  "silent_accept_rate": 0.0574,
+  "by_category": {
+   "heading": {
+    "lines": 29,
+    "false_accepts": 12
+   },
+   "instruction": {
+    "lines": 17,
+    "false_accepts": 12
+   },
+   "page-text": {
+    "lines": 152,
+    "false_accepts": 79
+   },
+   "recipe-card": {
+    "lines": 11,
+    "false_accepts": 8
+   }
+  },
+  "accepted_lines": [
+   {
+    "category": "heading",
+    "text": "Prep",
+    "ingredient": "Prep",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Spray a muffin tin with avocado oil.",
+    "ingredient": "Spray a muffin tin with avocado oil.",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Add ingredients to the blender in order, but leave out the apples for now.",
+    "ingredient": "Add ingredients to the blender in order",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Blend in short bursts until it starts to move (you may need to help it along initially).",
+    "ingredient": "Blend in short bursts until it starts to move",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Once it gets going, blend for 15-20 seconds, until mostly smooth.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "There should still be some flecks of texture, similar to a bran muffin batter.",
+    "ingredient": "There should still be some flecks of texture",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.",
+    "ingredient": "apple",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Streusel",
+    "ingredient": "Streusel",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.",
+    "ingredient": "streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Assemble",
+    "ingredient": "Assemble",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.",
+    "ingredient": "muffin tin – filling",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Add a spoonful of streusel on each one.",
+    "ingredient": "spoonful of streusel on each one.",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Bake for 16-18 minutes, until the tops spring back when gently pressed.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Cool for 10-15 minutes so they are easier to remove from the pan.",
+    "ingredient": "so they are easier to remove from the pan",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Storing",
+    "ingredient": "Storing",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "I put them in a ziplock bag and keep them in the freezer or fridge.",
+    "ingredient": "fridge.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Home",
+    "ingredient": "Home",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "About",
+    "ingredient": "About",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Recipes",
+    "ingredient": "Recipes",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Apple Streusel Meal Prep Muffins",
+    "ingredient": "Apple",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Published by Lindsay Ostrom on October 9, 2026",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "YUM these little meal prep apple muffins have been such a treat for my mornings!",
+    "ingredient": "YUM these little meal prep apple muffins have been such a treat",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Crisp fall air!",
+    "ingredient": "Crisp fall air !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Hot coffee!",
+    "ingredient": "coffee",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!",
+    "ingredient": "A warm",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "It's what I'm doing every day right now, and it's my dream life.",
+    "ingredient": "what I'm doing every day right now",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.",
+    "ingredient": "brown sugar streusel on top",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!",
+    "ingredient": "I've been packing one of these in my girls ' lunchboxes almost every time we pack a cold lunch !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.",
+    "ingredient": "kids honestly eat one of these",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I don't know that anyone cares about this, but I spend too much time thinking about these things.",
+    "ingredient": "that anyone cares about this",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "This recipe works best with Greek yogurt rather than regular yogurt!",
+    "ingredient": "This recipe works best with Greek yogurt rather than regular yogurt !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.",
+    "ingredient": "whereas regular yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.",
+    "ingredient": "rolled old fashioned oats for this one – don't use the Costco sprouted oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "They both absorb liquid in a different way.",
+    "ingredient": "They both absorb liquid in a different way.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I just buy the Quaker old fashioned rolled oats!",
+    "ingredient": "rolled oats !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I did try this with grating the apples, but I prefer just throwing them into the blender at the end of blending.",
+    "ingredient": "I did try this with grating the apples",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.",
+    "ingredient": "better rise with the apples being more incorporated.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!",
+    "ingredient": "muffin recipes similar to this have used maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "The streusel is optional – they're still pretty and delicious without!",
+    "ingredient": "streusel",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I find he sweet spot is about 10 minutes .",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks for coming to my Ted Talk! 🙂",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "5 Stars 4 Stars 3 Stars 2 Stars 1 Star",
+    "ingredient": "Star",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "4.9 from 8 reviews",
+    "ingredient": "reviews",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Total Time: 33 minutes",
+    "ingredient": "minutes",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Yield: 16 – 18 muffins 1 x",
+    "ingredient": "x",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Description",
+    "ingredient": "Description",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!",
+    "ingredient": "apple streusel meal prep muffins are super wholesome",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Ingredients",
+    "ingredient": "Ingredients",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Instructions",
+    "ingredient": "Instructions",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Equipment",
+    "ingredient": "Equipment",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blender",
+    "ingredient": "Blender",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Prep Time: 15 minutes",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Cook Time: 18 minutes",
+    "ingredient": "minutes",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Method: Baking",
+    "ingredient": "Baking",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Keywords: apple muffins, apple streusel muffins, meal prep muffins",
+    "ingredient": "apple muffins",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Leave a comment or rating below!",
+    "ingredient": "comment",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Pastina Soup (Italian Penicillin)",
+    "ingredient": "Pastina Soup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I love talking with people about food, and I'm so glad you're here.",
+    "ingredient": "talking with people about food",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Tag @pinchofyum on Instagram so we can find you!",
+    "ingredient": "pinchofyum on Instagram so we",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Comment *",
+    "ingredient": "Comment",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Name *",
+    "ingredient": "Name",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Sign me up for recipes, please!",
+    "ingredient": "Sign me up",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "All the food, right to your inbox (and a FREE ecookbook, too!).",
+    "ingredient": "food",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "26 Comments",
+    "ingredient": "Comments",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I flash frozen them on a cookie sheet,then stored in a freezer bag.",
+    "ingredient": "them on a cookie sheet",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "The next day I put two frozen muffins in the microwave and heated on high for one minute and they were perfect with a smear of butter.",
+    "ingredient": "they were perfect with a smear of butter.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My vitamix didn't do a great job blending when I started with oats at the bottom.",
+    "ingredient": "My vitamix didn't do a great job blending when",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I'll add the liquid ingredients first next time.",
+    "ingredient": "I'll add the liquid ingredients first next time.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "oh, that's a good note – for the liquids to go first!",
+    "ingredient": "oh",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂",
+    "ingredient": "sugar",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.",
+    "ingredient": "coconut sugar instead of brown",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Glad to hear you enjoyed them!",
+    "ingredient": "Glad to hear you enjoyed them !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.",
+    "ingredient": "Greek Yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Can't wait to have one with my coffee in the morning and the rest will go in the freezer for a perfect breakfast-on-the-go for my daughter who has an hour bus ride to college very early.",
+    "ingredient": "Can't wait to have one with my coffee in the morning",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.",
+    "ingredient": "I've made so many POY recipes now",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I don't have a Vitamix but this definitely didn't work in my super basic blender!",
+    "ingredient": "a Vitamix but this definitely didn't work in my super basic blender !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I ended up using my food processor with the oats first, then adding everything after.",
+    "ingredient": "up using my food processor with the oats first",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "That worked great!",
+    "ingredient": "That worked great !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Oh, thank you for the notes on using the food processor!",
+    "ingredient": "Oh",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Not too sweet, was great w my coffee this morning.",
+    "ingredient": "was great w my coffee this morning.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I used what apples I had on hand (gala)= 2.5 small ones.",
+    "ingredient": "what apples I had on hand",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Glad you enjoyed them!",
+    "ingredient": "Glad you enjoyed them !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "It was a little putzsy as I only have a mini blender, so I had to blend in batches.",
+    "ingredient": "blender",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).",
+    "ingredient": "the oats for oat flour I already had and didn't check my ratio so it made a few more muffins",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Also added about .5 cup of oats to the topping to get an apple crisp topping.",
+    "ingredient": "of oats to the topping to get an apple crisp topping.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.",
+    "ingredient": "love to know why you don't recommend the Costco sprouted oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Love all your recipes and look forward to trying this!",
+    "ingredient": "look forward",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.",
+    "ingredient": "Lauren",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.",
+    "ingredient": "rolled oats because they were maybe slightly tough",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I have applesauce on hand instead of fresh apples, would that work as a substitute?",
+    "ingredient": "have applesauce on hand instead",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Also curious about applesauce, if it's getting blended already!",
+    "ingredient": "about applesauce",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.",
+    "ingredient": "Greek yogurt so I added some cottage cheese",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Can you use sour cream instead of greek yoghurt?",
+    "ingredient": "sour cream instead of greek yoghurt ?",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Excited to try this!",
+    "ingredient": "Excited to try this !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I used a food processor and they came out great!",
+    "ingredient": "they came out great !",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "You mentioned that you used brown sugar instead of maple syrup for this recipe.",
+    "ingredient": "You mentioned that you used brown sugar instead of maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "If I preferred to use maple syrup, what would be the recommended amount?",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I haven't tried it – I just went straight for the brown sugar to save some dollars. 🙂 And the flavor is delicious.",
+    "ingredient": "brown sugar to save some dollars",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "(I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Why no Costco oats?",
+    "ingredient": "Why no Costco oats ?",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.",
+    "ingredient": "Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "She also said quick oats do as well and that's why they're not recommended either.",
+    "ingredient": "She also said quick oats do",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I'm a former 4th grade teacher, now full time blogger.",
+    "ingredient": "th grade teacher",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My husband Bjork and I live in Minnesota.",
+    "ingredient": "live in Minnesota.",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Favorite things include my camera, lake days, and dark chocolate.",
+    "ingredient": "dark chocolate.",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Pinch of Yum",
+    "ingredient": "Yum",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Blog",
+    "ingredient": "Blog",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Pasta Recipes",
+    "ingredient": "Pasta Recipes",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Vegan Recipes",
+    "ingredient": "Vegan Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Meal Prep Recipes",
+    "ingredient": "Meal Prep Recipes",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "2026 Pinch of Yum.",
+    "ingredient": null,
+    "flagged": true
+   }
+  ],
+  "ingredient_sets": {
+   "tasteset-test": {
+    "lines": 824,
+    "false_rejects": 1,
+    "false_reject_rate": 0.0012,
+    "rejected_lines": [
+     {
+      "text": "m&ms",
+      "reason": "no food or amount found"
+     }
+    ]
+   },
+   "scraped": {
+    "lines": 151,
+    "false_rejects": 0,
+    "false_reject_rate": 0.0,
+    "rejected_lines": []
+   }
+  }
+ },
+ "roberta": {
+  "non_ingredient_lines": 209,
+  "false_accepts": 128,
+  "false_accept_rate": 0.6124,
+  "silent_accepts": 43,
+  "silent_accept_rate": 0.2057,
+  "by_category": {
+   "heading": {
+    "lines": 29,
+    "false_accepts": 20
+   },
+   "instruction": {
+    "lines": 17,
+    "false_accepts": 11
+   },
+   "page-text": {
+    "lines": 152,
+    "false_accepts": 86
+   },
+   "recipe-card": {
+    "lines": 11,
+    "false_accepts": 11
+   }
+  },
+  "accepted_lines": [
+   {
+    "category": "heading",
+    "text": "Prep",
+    "ingredient": "Prep",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Spray a muffin tin with avocado oil.",
+    "ingredient": "Spray a muffin tin with avocado oil",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Blend",
+    "ingredient": "Blend",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Once it gets going, blend for 15-20 seconds, until mostly smooth.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "There should still be some flecks of texture, similar to a bran muffin batter.",
+    "ingredient": "a bran muffin batter",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.",
+    "ingredient": "apple chunks",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Streusel",
+    "ingredient": "Streusel",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.",
+    "ingredient": "streusel ingredients",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Assemble",
+    "ingredient": "Assemble",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.",
+    "ingredient": "Pour batter in the muffin tin",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Add a spoonful of streusel on each one.",
+    "ingredient": "streusel",
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "(I typically get 16-17 muffins from this recipe, so I bake in two batches.)",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Bake for 16-18 minutes, until the tops spring back when gently pressed.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "instruction",
+    "text": "Cool for 10-15 minutes so they are easier to remove from the pan.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Storing",
+    "ingredient": "Storing",
+    "flagged": false
+   },
+   {
+    "category": "instruction",
+    "text": "To reheat, I pop them in the microwave for 30 seconds (from fridge) or 60 seconds (from frozen).",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Home",
+    "ingredient": "Home",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "About",
+    "ingredient": "About",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Recipes",
+    "ingredient": "Recipes",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Apple Streusel Meal Prep Muffins",
+    "ingredient": "Meal Prep Muffins",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "YUM these little meal prep apple muffins have been such a treat for my mornings!",
+    "ingredient": "meal prep apple muffins",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Open windows!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Crisp fall air!",
+    "ingredient": "fall air",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Hot coffee!",
+    "ingredient": "coffee",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!",
+    "ingredient": "cinnamony apple muffin",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.",
+    "ingredient": "brown sugar streusel",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.",
+    "ingredient": "kids",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Just Some Things I Tried and Have Opinions About",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "This recipe works best with Greek yogurt rather than regular yogurt!",
+    "ingredient": "Greek yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.",
+    "ingredient": "regular yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.",
+    "ingredient": "sprouted oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I just buy the Quaker old fashioned rolled oats!",
+    "ingredient": "rolled oats",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!",
+    "ingredient": "muffin recipes",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "The streusel is optional – they're still pretty and delicious without!",
+    "ingredient": "streusel",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "The batter will bake differently the longer it sits!",
+    "ingredient": "batter",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "5 Stars 4 Stars 3 Stars 2 Stars 1 Star",
+    "ingredient": "Stars",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "4.9 from 8 reviews",
+    "ingredient": "from",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Author: Lindsay",
+    "ingredient": "Author",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Total Time: 33 minutes",
+    "ingredient": "Total",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Yield: 16 – 18 muffins 1 x",
+    "ingredient": "muffins",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Description",
+    "ingredient": "Description",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!",
+    "ingredient": "apple streusel meal prep muffins",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Ingredients",
+    "ingredient": "Ingredients",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Instructions",
+    "ingredient": "Instructions",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Equipment",
+    "ingredient": "Equipment",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blender",
+    "ingredient": "Blender",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Muffin Pan",
+    "ingredient": "Muffin Pan",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Prep Time: 15 minutes",
+    "ingredient": "Prep Time",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Cook Time: 18 minutes",
+    "ingredient": "Cook Time",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Category: Breakfast",
+    "ingredient": "Category",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Method: Baking",
+    "ingredient": "Method",
+    "flagged": true
+   },
+   {
+    "category": "recipe-card",
+    "text": "Cuisine: American",
+    "ingredient": "Cuisine",
+    "flagged": false
+   },
+   {
+    "category": "recipe-card",
+    "text": "Keywords: apple muffins, apple streusel muffins, meal prep muffins",
+    "ingredient": "Keywords",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "More WHolesome Fall Treats I Love",
+    "ingredient": "Fall Treats",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Pastina Soup (Italian Penicillin)",
+    "ingredient": "Pastina Soup",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Fall Freezer Meals #2",
+    "ingredient": "Fall Freezer",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I'm Lindsay and I ♡ FOOD.",
+    "ingredient": "Lindsay",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Your email address will not be published.",
+    "ingredient": "email address",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Required fields are marked *",
+    "ingredient": "Required",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Comment *",
+    "ingredient": "Comment",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Name *",
+    "ingredient": "Name",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Email *",
+    "ingredient": "Email",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Website",
+    "ingredient": "Website",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Sign me up for recipes, please!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "All the food, right to your inbox (and a FREE ecookbook, too!).",
+    "ingredient": "food",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "26 Comments",
+    "ingredient": "Comments",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "As expected given all your other great recipes, these were DELICIOUS and the whole family loved them!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My vitamix didn't do a great job blending when I started with oats at the bottom.",
+    "ingredient": "vitamix",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Just ordered the FULLSTAR chopper!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "So much faster to get dinner ready.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Smooch!~!",
+    "ingredient": "Smooch",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.",
+    "ingredient": "coconut sugar",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Definitely going on the repeat list!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Thank you for yet another amazing POY recipe!!",
+    "ingredient": "POY recipe",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.",
+    "ingredient": "Greek Yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.",
+    "ingredient": "POY recipes",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Delightful little fall recipe!",
+    "ingredient": "fall recipe",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "I used what apples I had on hand (gala)= 2.5 small ones.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "My cupcake pan holds 12, so I used my mini pan w/ the extra batter and got 16 minis too.",
+    "ingredient": "cupcake pan",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).",
+    "ingredient": "oat flour",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Also added about .5 cup of oats to the topping to get an apple crisp topping.",
+    "ingredient": "oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.",
+    "ingredient": "sprouted oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.",
+    "ingredient": "Lauren",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.",
+    "ingredient": "old-fashioned rolled oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I have applesauce on hand instead of fresh apples, would that work as a substitute?",
+    "ingredient": "applesauce",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Also curious about applesauce, if it's getting blended already!",
+    "ingredient": "applesauce",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.",
+    "ingredient": "Greek yogurt",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Supper easy to make and everyone loved them.",
+    "ingredient": "Supper",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Can you use sour cream instead of greek yoghurt?",
+    "ingredient": "sour cream",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Thanks!",
+    "ingredient": "Thanks",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "You mentioned that you used brown sugar instead of maple syrup for this recipe.",
+    "ingredient": "brown sugar",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "If I preferred to use maple syrup, what would be the recommended amount?",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "But I would like to try it, just so we know how it works with maple syrup.",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "(I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)",
+    "ingredient": "maple syrup",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Why no Costco oats?",
+    "ingredient": "oats",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.",
+    "ingredient": "Lindsay",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "She also said quick oats do as well and that's why they're not recommended either.",
+    "ingredient": "quick oats",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Hi!",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "I'm Lindsay.",
+    "ingredient": "Lindsay",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "I'm a former 4th grade teacher, now full time blogger.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Favorite things include my camera, lake days, and dark chocolate.",
+    "ingredient": "dark chocolate",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Learn More",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Get a Free eCookbook with our top 25 recipes.",
+    "ingredient": "eCookbook",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Follow our 10 Year journey to Blogging Full-time",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Get it Now Pinch of Yum Cookbook",
+    "ingredient": "Cookbook",
+    "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "Pinch of Yum",
+    "ingredient": "Yum",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blog",
+    "ingredient": "Blog",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Recipe Index",
+    "ingredient": "Recipe Index",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Blogging Resources",
+    "ingredient": "Blogging Resources",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Income Reports",
+    "ingredient": "Income Reports",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Sponsored Content",
+    "ingredient": "Sponsored Content",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Media Mentions",
+    "ingredient": "Media Mentions",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Contact",
+    "ingredient": "Contact",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Food & Recipes",
+    "ingredient": "Food & Recipes",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Sugar Free January",
+    "ingredient": "Sugar Free",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Freezer Meals 101",
+    "ingredient": "Freezer",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Quick and Easy Recipes",
+    "ingredient": "Quick",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Instant Pot Recipes",
+    "ingredient": "Instant Pot Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Pasta Recipes",
+    "ingredient": "Pasta Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Vegan Recipes",
+    "ingredient": "Vegan Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Soup Recipes",
+    "ingredient": "Soup Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Taco Recipes",
+    "ingredient": "Taco Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "Meal Prep Recipes",
+    "ingredient": "Meal Prep Recipes",
+    "flagged": false
+   },
+   {
+    "category": "page-text",
+    "text": "2026 Pinch of Yum.",
+    "ingredient": null,
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "All Rights Reserved.",
+    "ingredient": "All",
+    "flagged": true
+   },
+   {
+    "category": "page-text",
+    "text": "Privacy Policy Terms",
+    "ingredient": "Privacy Policy Terms",
+    "flagged": true
+   }
+  ],
+  "ingredient_sets": {
+   "tasteset-test": {
+    "lines": 824,
+    "false_rejects": 2,
+    "false_reject_rate": 0.0024,
+    "rejected_lines": [
+     {
+      "text": "kosher salt",
+      "reason": "no food or amount found"
+     },
+     {
+      "text": "4 ice cubes",
+      "reason": "no food or amount found"
+     }
+    ]
+   },
+   "scraped": {
+    "lines": 151,
+    "false_rejects": 1,
+    "false_reject_rate": 0.0066,
+    "rejected_lines": [
+     {
+      "text": "your favorite bread for dunking! essential.",
+      "reason": "no food or amount found"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -7,6 +7,11 @@ The tagger finds spans; these rules decide what they mean:
   * the first QUANTITY+UNIT outside parentheses is the amount; "2 14 ounce cans" gives
     2 cans with a 14-ounce package size; amounts in parentheses are kept as notes
   * "to taste" or a missing quantity marks the line as not scalable
+  * words the tagger left unlabeled are not dropped: they are kept as notes ("depending on
+    saltiness"), and a note that makes the amount conditional ("plus more if the dough is sticky")
+    or a line with many unlabeled words is flagged for review
+  * a line with no food and no amount ("Preheat the oven to 350 degrees.") or a section heading
+    ("For the Streusel:") is not an ingredient: is_ingredient is false and every field is left empty
 """
 import re
 from fractions import Fraction
@@ -42,6 +47,18 @@ for canon, forms in UNITS.items():
     for f in forms:
         UNIT_OF[f if f in ("T", "t") else f.lower()] = canon
 CONTAINERS = {"can", "package", "packet", "jar", "bottle", "bag", "box", "stick"}
+
+# Unlabeled words that carry no information on their own ("1 cup of flour", "butter or oil")
+FILLER = {"a", "an", "the", "of", "or", "and", "plus", "about", "approximately", "approx", "around",
+          "each", "such", "as", "like", "etc", "any", "other", "to", "for", "with", "in", "into", "on",
+          "at", "per", "from", "by"}
+# A note with one of these makes the amount or the ingredient conditional
+CONDITION_RE = re.compile(r"\b(depending|if|unless|as needed|plus more|or more|more to taste|adjust|"
+                          r"to your liking|substitut\w*|instead|in place of)\b", re.I)
+BREAKS = {",", ";", ".", ":", "!", "?", "(", ")", "*", "/"}
+MIN_CONFIDENCE = 0.6
+# chosen on the validation split: flags lines where over half the content words are unlabeled
+MIN_COVERAGE = 0.5
 NAME_MODIFIERS = {"COLOR", "TASTE", "DIET"}
 
 
@@ -104,6 +121,49 @@ def _paren_depth(words):
     return out
 
 
+def _content(word):
+    return bool(re.match(r"\w", word)) and word.lower() not in FILLER
+
+
+def leftover_notes(words, tags):
+    """Unlabeled text worth keeping: a parenthetical with unlabeled content words is kept whole
+    ("use water if you don't have any"), and outside parentheses each run of unlabeled words between
+    labels or punctuation is kept ("depending on saltiness"). Runs of filler words alone ("or") are not."""
+    notes, i, n = [], 0, len(words)
+    run = []
+
+    def flush():
+        if any(_content(w) for w in run):
+            notes.append(detok(run))
+        run.clear()
+
+    while i < n:
+        if words[i] == "(":
+            flush()
+            j, depth = i + 1, 1
+            while j < n and depth:
+                depth += (words[j] == "(") - (words[j] == ")")
+                j += 1
+            inner = list(range(i + 1, j - 1 if words[j - 1] == ")" else j))
+            if any(tags[k] == "O" and _content(words[k]) for k in inner):
+                notes.append(detok([words[k] for k in inner]))
+            i = j
+            continue
+        if tags[i] == "O" and words[i] not in BREAKS:
+            run.append(words[i])
+        else:
+            flush()
+        i += 1
+    flush()
+    return notes
+
+
+def coverage(words, tags):
+    """Share of content words (not punctuation or filler) that the tagger labeled; None if there are none."""
+    content = [t != "O" for w, t in zip(words, tags) if _content(w)]
+    return round(sum(content) / len(content), 3) if content else None
+
+
 def decode(words, tags, probs=None, text=None):
     """words, BIO tags (and optional per-token confidence) -> PantryPal record."""
     tags = repair(tags)
@@ -112,10 +172,13 @@ def decode(words, tags, probs=None, text=None):
     seg = lambda a, b: detok(words[a:b])  # noqa: E731
     by_type = lambda typ: [s for s in sp if s[0] == typ]  # noqa: E731
 
-    rec = {"text": text if text is not None else detok(words), "ingredient": None, "food": None,
-           "quantity": None, "unit": None, "unit_text": None, "package": None,
+    # key order = the order of the JSON output: the decision, the main fields, details, kept context, trust
+    rec = {"text": text if text is not None else detok(words), "is_ingredient": True, "reject_reason": None,
+           "ingredient": None, "food": None, "quantity": None, "unit": None, "unit_text": None,
+           "package": None, "scalable": False,
            "preparation": [], "qualities": [], "purpose": None, "brand": [], "alternatives": [],
-           "also": [], "notes": [], "scalable": False, "confidence": None, "needs_review": False}
+           "also": [], "optional": False, "notes": [], "conditions": [],
+           "confidence": None, "coverage": None, "needs_review": False, "review_reasons": []}
 
     foods = by_type("FOOD")
     main = next((s for s in foods if not in_par[s[1]]), foods[0] if foods else None)
@@ -193,8 +256,46 @@ def decode(words, tags, probs=None, text=None):
     if probs is not None and len(probs):
         ent = [p for p, t in zip(probs, tags) if t != "O"] or list(probs)
         rec["confidence"] = round(float(min(ent)), 3)
-    rec["needs_review"] = rec["ingredient"] is None or (rec["confidence"] is not None and rec["confidence"] < 0.6)
+
+    # keep what the tagger did not label, instead of silently dropping it
+    left = leftover_notes(words, tags)
+    rec["notes"] += [x for x in left if x not in rec["notes"]]
+    rec["conditions"] = [x for x in left if CONDITION_RE.search(x)]
+    rec["optional"] = any(re.search(r"\boptional\b", x, re.I) for x in left)
+    rec["coverage"] = coverage(words, tags)
+
+    reasons = []
+    if rec["ingredient"] is None:
+        reasons.append("no food found")
+    if rec["confidence"] is not None and rec["confidence"] < MIN_CONFIDENCE:
+        reasons.append(f"low confidence ({rec['confidence']})")
+    if rec["coverage"] is not None and rec["coverage"] < MIN_COVERAGE:
+        reasons.append(f"many unlabeled words (coverage {rec['coverage']})")
+    if rec["conditions"]:
+        reasons.append("conditional: " + "; ".join(rec["conditions"]))
+    rec["review_reasons"] = reasons
+    rec["needs_review"] = bool(reasons)
+
+    reject = not_an_ingredient(rec["text"], sp)
+    if reject:  # every extracted field is left empty; text, confidence and coverage are kept
+        rec.update(ingredient=None, food=None, quantity=None, unit=None, unit_text=None, package=None,
+                   preparation=[], qualities=[], purpose=None, brand=[], alternatives=[], also=[], notes=[],
+                   conditions=[], optional=False, scalable=False, needs_review=False, review_reasons=[],
+                   is_ingredient=False, reject_reason=reject)
     return rec
+
+
+def not_an_ingredient(text, sp):
+    """Why a line is not an ingredient line, or None if it is one. A section heading ends with a colon and
+    has no number ("For the Streusel:"); any other line needs a food or an amount ("2 cups" is kept and
+    flagged for review). The heading rule first asked for "no QUANTITY tag", but RoBERTa tags "For" in
+    "For the Streusel:" as a quantity, so it now looks for a digit instead."""
+    types = {s[0] for s in sp}
+    if text.rstrip().endswith(":") and not re.search(r"\d", text):
+        return "section heading"
+    if "FOOD" not in types and "QUANTITY" not in types:
+        return "no food or amount found"
+    return None
 
 
 def scale(rec, factor):

@@ -1,0 +1,403 @@
+{
+ "rules": {
+  "tasteset-test": {
+   "lines": 824,
+   "flagged": 36,
+   "rejected": 0,
+   "marked": 36,
+   "marked_rate": 0.0437,
+   "field_errors": 188,
+   "errors_caught": 11,
+   "errors_among_marked": 0.3056,
+   "errors_among_unmarked": 0.2246,
+   "by_reason": {
+    "conditional": {
+     "lines": 16,
+     "field_errors": 3
+    },
+    "many unlabeled words": {
+     "lines": 17,
+     "field_errors": 4
+    },
+    "no food found": {
+     "lines": 6,
+     "field_errors": 5
+    }
+   }
+  },
+  "unseen": {
+   "lines": 600,
+   "flagged": 36,
+   "rejected": 0,
+   "marked": 36,
+   "marked_rate": 0.06,
+   "field_errors": 158,
+   "errors_caught": 11,
+   "errors_among_marked": 0.3056,
+   "errors_among_unmarked": 0.2606,
+   "by_reason": {
+    "conditional": {
+     "lines": 16,
+     "field_errors": 3
+    },
+    "many unlabeled words": {
+     "lines": 17,
+     "field_errors": 4
+    },
+    "no food found": {
+     "lines": 6,
+     "field_errors": 5
+    }
+   }
+  },
+  "scraped": {
+   "lines": 151,
+   "flagged": 7,
+   "rejected": 0,
+   "marked": 7,
+   "marked_rate": 0.0464,
+   "field_errors": 34,
+   "errors_caught": 1,
+   "errors_among_marked": 0.1429,
+   "errors_among_unmarked": 0.2292,
+   "by_reason": {
+    "conditional": {
+     "lines": 6,
+     "field_errors": 1
+    },
+    "many unlabeled words": {
+     "lines": 3,
+     "field_errors": 1
+    }
+   }
+  }
+ },
+ "crf": {
+  "tasteset-test": {
+   "lines": 824,
+   "flagged": 119,
+   "rejected": 1,
+   "marked": 120,
+   "marked_rate": 0.1456,
+   "field_errors": 53,
+   "errors_caught": 28,
+   "errors_among_marked": 0.2333,
+   "errors_among_unmarked": 0.0355,
+   "by_reason": {
+    "conditional": {
+     "lines": 12,
+     "field_errors": 0
+    },
+    "low confidence": {
+     "lines": 92,
+     "field_errors": 24
+    },
+    "many unlabeled words": {
+     "lines": 16,
+     "field_errors": 1
+    },
+    "no food found": {
+     "lines": 7,
+     "field_errors": 3
+    },
+    "not an ingredient": {
+     "lines": 1,
+     "field_errors": 1
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 93,
+     "field_errors": 25,
+     "field_acc": 0.7312
+    },
+    "0.6 to 0.9": {
+     "lines": 130,
+     "field_errors": 14,
+     "field_acc": 0.8923
+    },
+    "0.9 to 0.99": {
+     "lines": 243,
+     "field_errors": 14,
+     "field_acc": 0.9424
+    },
+    "0.99 and above": {
+     "lines": 358,
+     "field_errors": 0,
+     "field_acc": 1.0
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 14
+  },
+  "unseen": {
+   "lines": 600,
+   "flagged": 117,
+   "rejected": 1,
+   "marked": 118,
+   "marked_rate": 0.1967,
+   "field_errors": 49,
+   "errors_caught": 26,
+   "errors_among_marked": 0.2203,
+   "errors_among_unmarked": 0.0477,
+   "by_reason": {
+    "conditional": {
+     "lines": 12,
+     "field_errors": 0
+    },
+    "low confidence": {
+     "lines": 90,
+     "field_errors": 22
+    },
+    "many unlabeled words": {
+     "lines": 16,
+     "field_errors": 1
+    },
+    "no food found": {
+     "lines": 7,
+     "field_errors": 3
+    },
+    "not an ingredient": {
+     "lines": 1,
+     "field_errors": 1
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 91,
+     "field_errors": 23,
+     "field_acc": 0.7473
+    },
+    "0.6 to 0.9": {
+     "lines": 125,
+     "field_errors": 13,
+     "field_acc": 0.896
+    },
+    "0.9 to 0.99": {
+     "lines": 184,
+     "field_errors": 13,
+     "field_acc": 0.9293
+    },
+    "0.99 and above": {
+     "lines": 200,
+     "field_errors": 0,
+     "field_acc": 1.0
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 13
+  },
+  "scraped": {
+   "lines": 151,
+   "flagged": 37,
+   "rejected": 0,
+   "marked": 37,
+   "marked_rate": 0.245,
+   "field_errors": 23,
+   "errors_caught": 19,
+   "errors_among_marked": 0.5135,
+   "errors_among_unmarked": 0.0351,
+   "by_reason": {
+    "conditional": {
+     "lines": 6,
+     "field_errors": 1
+    },
+    "low confidence": {
+     "lines": 31,
+     "field_errors": 18
+    },
+    "many unlabeled words": {
+     "lines": 6,
+     "field_errors": 3
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 31,
+     "field_errors": 18,
+     "field_acc": 0.4194
+    },
+    "0.6 to 0.9": {
+     "lines": 24,
+     "field_errors": 5,
+     "field_acc": 0.7917
+    },
+    "0.9 to 0.99": {
+     "lines": 34,
+     "field_errors": 0,
+     "field_acc": 1.0
+    },
+    "0.99 and above": {
+     "lines": 62,
+     "field_errors": 0,
+     "field_acc": 1.0
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 0
+  }
+ },
+ "roberta": {
+  "tasteset-test": {
+   "lines": 824,
+   "flagged": 109,
+   "rejected": 2,
+   "marked": 111,
+   "marked_rate": 0.1347,
+   "field_errors": 54,
+   "errors_caught": 28,
+   "errors_among_marked": 0.2523,
+   "errors_among_unmarked": 0.0365,
+   "by_reason": {
+    "conditional": {
+     "lines": 11,
+     "field_errors": 1
+    },
+    "low confidence": {
+     "lines": 84,
+     "field_errors": 23
+    },
+    "many unlabeled words": {
+     "lines": 18,
+     "field_errors": 1
+    },
+    "no food found": {
+     "lines": 8,
+     "field_errors": 4
+    },
+    "not an ingredient": {
+     "lines": 2,
+     "field_errors": 2
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 84,
+     "field_errors": 23,
+     "field_acc": 0.7262
+    },
+    "0.6 to 0.9": {
+     "lines": 85,
+     "field_errors": 17,
+     "field_acc": 0.8
+    },
+    "0.9 to 0.99": {
+     "lines": 127,
+     "field_errors": 9,
+     "field_acc": 0.9291
+    },
+    "0.99 and above": {
+     "lines": 528,
+     "field_errors": 5,
+     "field_acc": 0.9905
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 14
+  },
+  "unseen": {
+   "lines": 600,
+   "flagged": 106,
+   "rejected": 1,
+   "marked": 107,
+   "marked_rate": 0.1783,
+   "field_errors": 49,
+   "errors_caught": 25,
+   "errors_among_marked": 0.2336,
+   "errors_among_unmarked": 0.0487,
+   "by_reason": {
+    "conditional": {
+     "lines": 11,
+     "field_errors": 1
+    },
+    "low confidence": {
+     "lines": 81,
+     "field_errors": 21
+    },
+    "many unlabeled words": {
+     "lines": 18,
+     "field_errors": 1
+    },
+    "no food found": {
+     "lines": 8,
+     "field_errors": 4
+    },
+    "not an ingredient": {
+     "lines": 1,
+     "field_errors": 1
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 81,
+     "field_errors": 21,
+     "field_acc": 0.7407
+    },
+    "0.6 to 0.9": {
+     "lines": 83,
+     "field_errors": 15,
+     "field_acc": 0.8193
+    },
+    "0.9 to 0.99": {
+     "lines": 109,
+     "field_errors": 9,
+     "field_acc": 0.9174
+    },
+    "0.99 and above": {
+     "lines": 327,
+     "field_errors": 4,
+     "field_acc": 0.9878
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 13
+  },
+  "scraped": {
+   "lines": 151,
+   "flagged": 27,
+   "rejected": 1,
+   "marked": 28,
+   "marked_rate": 0.1854,
+   "field_errors": 18,
+   "errors_caught": 11,
+   "errors_among_marked": 0.3929,
+   "errors_among_unmarked": 0.0569,
+   "by_reason": {
+    "conditional": {
+     "lines": 6,
+     "field_errors": 0
+    },
+    "low confidence": {
+     "lines": 20,
+     "field_errors": 10
+    },
+    "many unlabeled words": {
+     "lines": 7,
+     "field_errors": 0
+    },
+    "not an ingredient": {
+     "lines": 1,
+     "field_errors": 1
+    }
+   },
+   "confidence_bands": {
+    "0 to 0.6": {
+     "lines": 20,
+     "field_errors": 10,
+     "field_acc": 0.5
+    },
+    "0.6 to 0.9": {
+     "lines": 14,
+     "field_errors": 5,
+     "field_acc": 0.6429
+    },
+    "0.9 to 0.99": {
+     "lines": 26,
+     "field_errors": 3,
+     "field_acc": 0.8846
+    },
+    "0.99 and above": {
+     "lines": 91,
+     "field_errors": 0,
+     "field_acc": 1.0
+    }
+   },
+   "errors_with_confidence_0.9_or_more": 3
+  }
+ }
+}
