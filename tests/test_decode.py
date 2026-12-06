@@ -106,8 +106,14 @@ def test_line_without_food_or_amount_is_not_an_ingredient():
     rec = decode(words, ["B-PROCESS"] + ["I-PROCESS"] * 5 + ["O"])
     assert rec["is_ingredient"] is False and rec["reject_reason"] == "no food or amount found"
     assert rec["preparation"] == [] and rec["ingredient"] is None and rec["notes"] == []
-    assert rec["needs_review"] is False and rec["review_reasons"] == []
+    assert rec["needs_review"] is True and rec["review_reasons"] == ["no food or amount found"]
     assert decode(["The", "weather", "is", "nice"], ["O"] * 4)["is_ingredient"] is False
+
+
+def test_real_line_the_tagger_missed_stays_flagged():
+    # RoBERTa finds nothing in "kosher salt"; the line is rejected but must not disappear without a flag
+    rec = decode(["kosher", "salt"], ["O", "O"])
+    assert (rec["is_ingredient"], rec["needs_review"]) == (False, True)
 
 
 def test_section_heading_is_not_an_ingredient():
@@ -115,6 +121,12 @@ def test_section_heading_is_not_an_ingredient():
     rec = decode(["For", "the", "Streusel", ":"], ["B-QUANTITY", "O", "O", "O"])
     assert (rec["is_ingredient"], rec["reject_reason"]) == (False, "section heading")
     assert rec["quantity"] is None
+    assert rec["needs_review"] is False and rec["review_reasons"] == []  # a heading is not flagged
+
+
+def test_colon_line_with_a_food_is_not_a_heading():
+    rec = decode(["Salt", "and", "pepper", ":"], ["B-FOOD", "O", "B-FOOD", "O"])
+    assert rec["is_ingredient"] is True and rec["ingredient"] == "Salt" and rec["also"] == ["pepper"]
 
 
 @pytest.mark.parametrize("words,tags", [

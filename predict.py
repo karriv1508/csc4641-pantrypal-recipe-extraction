@@ -100,7 +100,7 @@ def show(rec, words, tags, factor, with_tags=False):
     if with_tags:
         print(f"  {'tags':13s} {marked(words, tags)}")
     if not rec["is_ingredient"]:
-        print(f"  not an ingredient line ({rec['reject_reason']})")
+        print(f"  not an ingredient line ({rec['reject_reason']})" + ("; needs review" if rec["needs_review"] else ""))
     else:
         for k, v in fields(rec, factor):
             print(f"  {k:13s} {v}")
@@ -122,7 +122,8 @@ def compare(lines, model_path=None):
             rec, words, tags = recs[k]
             print(f"  {t.name:8s} {marked(words, tags)}")
             if not rec["is_ingredient"]:
-                print(f"  {'':8s} -> not an ingredient line ({rec['reject_reason']})")
+                print(f"  {'':8s} -> not an ingredient line ({rec['reject_reason']})"
+                      + (" | needs review" if rec["needs_review"] else ""))
                 continue
             shown = [(n, v) for n, v in fields(rec) if n in
                      ("ingredient", "quantity", "unit", "package", "preparation", "notes")]

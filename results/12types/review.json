@@ -75,7 +75,7 @@
  "crf": {
   "tasteset-test": {
    "lines": 824,
-   "flagged": 119,
+   "flagged": 120,
    "rejected": 1,
    "marked": 120,
    "marked_rate": 0.1456,
@@ -99,6 +99,10 @@
     "no food found": {
      "lines": 7,
      "field_errors": 3
+    },
+    "no food or amount found": {
+     "lines": 1,
+     "field_errors": 1
     },
     "not an ingredient": {
      "lines": 1,
@@ -131,7 +135,7 @@
   },
   "unseen": {
    "lines": 600,
-   "flagged": 117,
+   "flagged": 118,
    "rejected": 1,
    "marked": 118,
    "marked_rate": 0.1967,
@@ -155,6 +159,10 @@
     "no food found": {
      "lines": 7,
      "field_errors": 3
+    },
+    "no food or amount found": {
+     "lines": 1,
+     "field_errors": 1
     },
     "not an ingredient": {
      "lines": 1,
@@ -237,7 +245,7 @@
  "roberta": {
   "tasteset-test": {
    "lines": 824,
-   "flagged": 109,
+   "flagged": 111,
    "rejected": 2,
    "marked": 111,
    "marked_rate": 0.1347,
@@ -261,6 +269,10 @@
     "no food found": {
      "lines": 8,
      "field_errors": 4
+    },
+    "no food or amount found": {
+     "lines": 2,
+     "field_errors": 2
     },
     "not an ingredient": {
      "lines": 2,
@@ -293,7 +305,7 @@
   },
   "unseen": {
    "lines": 600,
-   "flagged": 106,
+   "flagged": 107,
    "rejected": 1,
    "marked": 107,
    "marked_rate": 0.1783,
@@ -317,6 +329,10 @@
     "no food found": {
      "lines": 8,
      "field_errors": 4
+    },
+    "no food or amount found": {
+     "lines": 1,
+     "field_errors": 1
     },
     "not an ingredient": {
      "lines": 1,
@@ -349,7 +365,7 @@
   },
   "scraped": {
    "lines": 151,
-   "flagged": 27,
+   "flagged": 28,
    "rejected": 1,
    "marked": 28,
    "marked_rate": 0.1854,
@@ -369,6 +385,10 @@
     "many unlabeled words": {
      "lines": 7,
      "field_errors": 0
+    },
+    "no food or amount found": {
+     "lines": 1,
+     "field_errors": 1
     },
     "not an ingredient": {
      "lines": 1,

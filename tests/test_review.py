@@ -21,7 +21,7 @@ def test_review_counts_add_up():
     for model in MODELS:
         for test_set in SETS:
             r = SAVED[model][test_set]
-            assert r["marked"] == r["flagged"] + r["rejected"] <= r["lines"]
+            assert max(r["flagged"], r["rejected"]) <= r["marked"] <= min(r["flagged"] + r["rejected"], r["lines"])
             assert r["errors_caught"] <= min(r["field_errors"], r["marked"])
             if "confidence_bands" in r:
                 assert sum(b["lines"] for b in r["confidence_bands"].values()) == r["lines"]

@@ -33,11 +33,13 @@ A line can have several reasons.
 | crf | TASTEset test | low confidence | 92 | 24 |
 | crf | TASTEset test | many unlabeled words | 16 | 1 |
 | crf | TASTEset test | no food found | 7 | 3 |
+| crf | TASTEset test | no food or amount found | 1 | 1 |
 | crf | TASTEset test | not an ingredient | 1 | 1 |
 | crf | unseen lines | conditional | 12 | 0 |
 | crf | unseen lines | low confidence | 90 | 22 |
 | crf | unseen lines | many unlabeled words | 16 | 1 |
 | crf | unseen lines | no food found | 7 | 3 |
+| crf | unseen lines | no food or amount found | 1 | 1 |
 | crf | unseen lines | not an ingredient | 1 | 1 |
 | crf | Pinch of Yum | conditional | 6 | 1 |
 | crf | Pinch of Yum | low confidence | 31 | 18 |
@@ -46,15 +48,18 @@ A line can have several reasons.
 | roberta | TASTEset test | low confidence | 84 | 23 |
 | roberta | TASTEset test | many unlabeled words | 18 | 1 |
 | roberta | TASTEset test | no food found | 8 | 4 |
+| roberta | TASTEset test | no food or amount found | 2 | 2 |
 | roberta | TASTEset test | not an ingredient | 2 | 2 |
 | roberta | unseen lines | conditional | 11 | 1 |
 | roberta | unseen lines | low confidence | 81 | 21 |
 | roberta | unseen lines | many unlabeled words | 18 | 1 |
 | roberta | unseen lines | no food found | 8 | 4 |
+| roberta | unseen lines | no food or amount found | 1 | 1 |
 | roberta | unseen lines | not an ingredient | 1 | 1 |
 | roberta | Pinch of Yum | conditional | 6 | 0 |
 | roberta | Pinch of Yum | low confidence | 20 | 10 |
 | roberta | Pinch of Yum | many unlabeled words | 7 | 0 |
+| roberta | Pinch of Yum | no food or amount found | 1 | 1 |
 | roberta | Pinch of Yum | not an ingredient | 1 | 1 |
 
 ## Confidence

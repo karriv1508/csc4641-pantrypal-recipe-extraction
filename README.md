@@ -142,9 +142,11 @@ Figure 2: The data flow between the parts of the project.
   amount or ingredient conditional (`conditions`: "depending on", "if", "plus more", "substitute", …).
   "Optional" is kept as a note and sets `optional`, without a review flag.
 * **Not every line is an ingredient.** A line with no food and no amount ("Preheat the oven to 350
-  degrees.") or a section heading (ends with a colon and has no number: "For the Streusel:") gets
-  `is_ingredient: false` and a `reject_reason`, and every extracted field is left empty. Before, such a
-  line could come out as a stray "prep" entry. "2 cups" alone is kept and flagged, since it has an amount.
+  degrees.") or a section heading (ends with a colon and has no number and no food: "For the Streusel:",
+  but not "Salt and pepper:") gets `is_ingredient: false` and a `reject_reason`, and every extracted
+  field is left empty. Before, such a line could come out as a stray "prep" entry. A line with no food and
+  no amount stays flagged for review, because it may be a real line the tagger missed ("kosher salt");
+  a heading is not flagged. "2 cups" alone is kept and flagged, since it has an amount.
 * **One tokenizer.** Training data and new input go through the same `clean_line()` and tokenizer
   (`scripts/clean_data.py`), so the model never sees text prepared in a different way at prediction time.
 
@@ -169,10 +171,10 @@ quantity, unit, and ingredient are all correct. Full tables: `results/12types/me
   [+0.009, +0.061] on Pinch of Yum but [−0.002, +0.014] on the TASTEset test split.
 * All model choices (CRF regularization, RoBERTa checkpoint, Viterbi weight) used the validation split
   only. The test sets were scored once.
-* **The review flag points to most wrong records.** On Pinch of Yum, RoBERTa marks 28 of the 151 lines
-  (19%: 27 flagged for review, 1 marked as not an ingredient). They hold 11 of the 18 lines with a wrong
-  quantity, unit, or ingredient, while only 7 of the 123 unmarked lines (5.7%) are wrong. On the TASTEset
-  test split it marks 111 of 824 lines (13.5%) and catches 28 of 54. The flags for unlabeled and
+* **The review flag points to most wrong records.** On Pinch of Yum, RoBERTa flags 28 of the 151 lines
+  (19%) for review, one of them also marked as not an ingredient. They hold 11 of the 18 lines with a wrong
+  quantity, unit, or ingredient, while only 7 of the 123 unflagged lines (5.7%) are wrong. On the TASTEset
+  test split it flags 111 of 824 lines (13.5%) and catches 28 of 54. The flags for unlabeled and
   conditional text catch no extra errors on Pinch of Yum: they mark lines where the record leaves
   information out, such as "depending on saltiness", so PantryPal can show it to the user. All models
   and reasons: `results/12types/review.md`, computed from the saved predictions by
@@ -202,12 +204,13 @@ sentences and removes its 13 ingredient lines; no line was picked by hand. Full 
 
 | Model | Non-ingredient lines kept (209) | Kept and not flagged for review | Ingredient lines rejected, TASTEset test (824) | Ingredient lines rejected, Pinch of Yum (151) |
 |---|---|---|---|---|
-| Rules (NYT word lists) | 203 (97%) | 175 (84%) | 0 | 0 |
-| CRF | 111 (53%) | 12 (6%) | 1 | 0 |
-| **RoBERTa-base** | 128 (61%) | 43 (21%) | 2 | 1 |
+| Rules (NYT word lists) | 205 (98%) | 177 (85%) | 0 | 0 |
+| CRF | 112 (54%) | 13 (6%) | 1 | 0 |
+| **RoBERTa-base** | 129 (62%) | 43 (21%) | 2 | 1 |
 
-* With RoBERTa, 81 of the 209 lines are rejected, among them "Preheat the oven to 350 degrees.", the four
-  headings that end with a colon ("For the Muffins:"), and 6 of the 17 instruction sentences.
+* With RoBERTa, 80 of the 209 lines are rejected, among them "Preheat the oven to 350 degrees.", three of
+  the four headings that end with a colon ("For the Streusel:"), and 6 of the 17 instruction sentences.
+  The fourth, "For the Muffins:", is kept because RoBERTa tags "Muffins" as a food; it is flagged for review.
 * **Most non-ingredient text is still kept.** The taggers learned only from ingredient lines, so they find
   a food in almost any sentence that names one ("This recipe works best with Greek yogurt…" → Greek
   yogurt), and RoBERTa also labels menu words such as "Home" and "Blog" as foods. The rules baseline
@@ -216,12 +219,15 @@ sentences and removes its 13 ingredient lines; no line was picked by hand. Full 
   keeps 43 of the 209 lines (21%) without a flag, mostly one- or two-word headings ("Prep", "Ingredients"),
   menu items ("Soup Recipes"), and recipe-card details ("Prep Time: 15 minutes").
 * Real ingredient lines are almost never rejected: RoBERTa rejects 3 of 975, all lines where it found no
-  food and no amount ("kosher salt", "4 ice cubes", "your favorite bread for dunking! essential."). Before,
-  these came out flagged with no food found.
-* The rules were written before the set was scored, with one change after a manual try on a line that
-  is in the set: RoBERTa tags "For" in "For the Streusel:" as a quantity, so the heading rule looks for
-  a digit instead of a quantity tag. The set was scored once after that. Entity F1 and field accuracy
-  are unchanged.
+  food and no amount ("kosher salt", "4 ice cubes", "your favorite bread for dunking! essential."). They
+  stay flagged for review, so the user sees them instead of losing them.
+* The rules were written before the set was scored, with two changes. Before the first scoring, after a
+  manual try on a line that is in the set: RoBERTa tags "For" in "For the Streusel:" as a quantity, so
+  the heading rule looks for a digit instead of a quantity tag. After code review: a line with a food is
+  never a heading, so "Salt and pepper:" is kept, and rejected lines with no food or amount stay flagged.
+  That change came from a real ingredient line, not from the test set; the set was scored again, and
+  RoBERTa keeps one more of its lines than before (129 instead of 128). Entity F1 and field accuracy are
+  unchanged.
 
 ### What the confidence means
 
@@ -289,7 +295,7 @@ no label at all. That is what `coverage`, `notes`, and the `conditional` review 
 | `results/12types/learning_curve.json` | CRF validation F1 at three training sizes. |
 | `results/12types/rejection.md`, `rejection.json` | The non-ingredient results, with every line wrongly kept or rejected. |
 | `results/12types/review.md`, `review.json` | Lines flagged, errors caught, review reasons, and confidence bands for every model and test set. |
-| `results/12types/scraped_predictions_roberta.jsonl` | RoBERTa records for all 1,515 lines of the 120 scraped recipes: 264 (17.4%) flagged for review, 1 marked as not an ingredient. |
+| `results/12types/scraped_predictions_roberta.jsonl` | RoBERTa records for all 1,515 lines of the 120 scraped recipes: 265 (17.5%) flagged for review, 1 of them marked as not an ingredient. |
 | `docs/images/` | The graphs for the paper and the presentation. |
 | `docs/DATA.md` | Data sources, licenses, counts, and every cleaning step. |
 | `tests/` | Unit tests for all parts (see Tests). |
@@ -378,7 +384,7 @@ comes first).
 |---|---|---|---|
 | `raw` | text | The line as given. | |
 | `text` | text | The cleaned line the tagger saw (½ → 1/2, HTML and bullets removed). | |
-| `is_ingredient` | true / false | False for a line with no food and no amount, or a section heading. The fields from `ingredient` to `conditions` are then empty, and `needs_review` is false. | `true` |
+| `is_ingredient` | true / false | False for a line with no food and no amount, or a section heading (ends with a colon, no number, no food). The fields from `ingredient` to `conditions` are then empty. A line with no food and no amount stays flagged for review, since the tagger may have missed a real ingredient; a heading is not flagged. | `true` |
 | `reject_reason` | text or null | Why the line is not an ingredient: `no food or amount found` or `section heading`. | `null` |
 | `ingredient` | text or null | The main ingredient: the first food outside parentheses, with a color, taste, or diet word right before it and a part right after it ("chicken breasts"). | `"white miso"` |
 | `food` | text or null | The food words of the ingredient alone. | `"miso"` |
@@ -398,7 +404,7 @@ comes first).
 | `conditions` | list | Notes that make the amount or the ingredient conditional. | `["depending on saltiness"]` |
 | `confidence` | number or null | The lowest probability the tagger gave any labeled word, from 0 to 1 (see What the confidence means). Null for the rules, which give no probabilities. | `0.99` |
 | `coverage` | number or null | The share of content words that got a label. | `0.75` |
-| `needs_review` | true / false | The record should be checked: no food found, confidence under 0.6, coverage under 0.5, or a condition. | `true` |
+| `needs_review` | true / false | The record should be checked: no food found, no food or amount found (the line was rejected), confidence under 0.6, coverage under 0.5, or a condition. | `true` |
 | `review_reasons` | list | The reasons for `needs_review`. | `["conditional: depending on saltiness"]` |
 | `entities` | list | Every tagged span: `type`, `text`, and `start` and `end` character offsets into `text`. Empty when `is_ingredient` is false. | `[{"type": "QUANTITY", "text": "1 to 2", "start": 0, "end": 6}, …]` |
 | `scaled` | text or null | Only with `--scale`: the scaled amount ("2-4 tablespoons"), or null if the amount does not scale. | |
@@ -495,7 +501,7 @@ it makes the amount conditional, the line is flagged for review despite its high
 ```
 Preheat the oven to 350 degrees.
   tags          [Preheat the oven to 350 degrees]PROCESS .
-  not an ingredient line (no food or amount found)
+  not an ingredient line (no food or amount found); needs review
 
 For the Streusel:
   tags          [For]QTY the Streusel :
@@ -503,6 +509,8 @@ For the Streusel:
 ```
 
 The tags show what the tagger did; the record has `is_ingredient: false`, the reason, and empty fields.
+The first line stays flagged for review: from the tags alone it could also be a real ingredient the
+tagger missed. "Salt and pepper:" ends with a colon too, but it names foods, so it is kept as an ingredient.
 
 ### Evaluate
 
@@ -649,7 +657,7 @@ Entity F1 and field accuracy did not change: the changes are in decoding and out
   `needs_review`, `coverage`, and `notes` together say more than the confidence alone.
 * **Text that names a food is taken as an ingredient.** The check for non-ingredient input only looks
   for a food or an amount in the tags, and the taggers find foods in blog sentences, comments, and menu
-  words, so 61% of the non-ingredient lines are kept (most of them flagged for review). A real fix needs
+  words, so 62% of the non-ingredient lines are kept (most of them flagged for review). A real fix needs
   a line classifier trained on non-ingredient text as well, which the TASTEset data does not have.
 * **BIO cannot represent split entities.** In "chicken or vegetable broth", "chicken … broth" is one
   ingredient written in two pieces.

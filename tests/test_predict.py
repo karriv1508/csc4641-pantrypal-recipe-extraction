@@ -82,9 +82,10 @@ def test_non_ingredient_input_is_rejected_with_empty_fields():
     recs = [json.loads(l) for l in out.splitlines()]
     assert [r["is_ingredient"] for r in recs] == [False, False, True]
     assert [r["reject_reason"] for r in recs[:2]] == ["no food or amount found", "section heading"]
-    assert recs[0]["preparation"] == [] and recs[0]["entities"] == [] and recs[0]["needs_review"] is False
+    assert recs[0]["preparation"] == [] and recs[0]["entities"] == []
+    assert [r["needs_review"] for r in recs[:2]] == [True, False]  # no food or amount: flagged; heading: not
     view = cli("--model", "crf", "Preheat the oven to 350 degrees.")
-    assert "  not an ingredient line (no food or amount found)" in view and "ingredient  " not in view
+    assert "  not an ingredient line (no food or amount found); needs review" in view and "ingredient  " not in view
 
 
 def test_recipe_page_as_json_is_valid_json_lines():

@@ -526,8 +526,10 @@
    "optional": false,
    "scaled_x2": null,
    "coverage": 1.0,
-   "needs_review": false,
-   "review": [],
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
    "confidence": 0.468,
    "is_ingredient": false,
    "reject_reason": "no food or amount found"
@@ -549,8 +551,10 @@
    "optional": false,
    "scaled_x2": null,
    "coverage": 1.0,
-   "needs_review": false,
-   "review": [],
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
    "confidence": 0.238,
    "is_ingredient": false,
    "reject_reason": "no food or amount found"
@@ -607,6 +611,60 @@
   }
  },
  {
+  "line": "Salt and pepper:",
+  "source": "ends with a colon but names foods: an ingredient (code review)",
+  "crf": {
+   "tags": "[Salt]FOOD and [pepper]FOOD :",
+   "ingredient": "Salt",
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.95,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[Salt]FOOD and [pepper]FOOD :",
+   "ingredient": "Salt",
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.993,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
   "line": "Click here to subscribe to our newsletter",
   "source": "not an ingredient: page text",
   "crf": {
@@ -653,8 +711,10 @@
    "optional": false,
    "scaled_x2": null,
    "coverage": 0.0,
-   "needs_review": false,
-   "review": [],
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
    "confidence": 0.104,
    "is_ingredient": false,
    "reject_reason": "no food or amount found"

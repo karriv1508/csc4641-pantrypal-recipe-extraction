@@ -45,7 +45,7 @@ def load(model, test_set, results=RESULTS):
 
 def review_stats(rows):
     n = len(rows)
-    flagged = rejected = errors = caught = 0
+    flagged = rejected = marked_n = errors = caught = 0
     reasons, reason_err = Counter(), Counter()
     bands = {band_name(*b): [0, 0] for b in BANDS}  # lines, field errors
     high_conf_errors = 0
@@ -57,6 +57,7 @@ def review_stats(rows):
         marked = rec["needs_review"] or not rec["is_ingredient"]
         flagged += rec["needs_review"]
         rejected += not rec["is_ingredient"]
+        marked_n += marked  # a line the tagger found nothing in is both rejected and flagged
         errors += err
         caught += err and marked
         kinds = {reason_kind(x) for x in rec["review_reasons"]}
@@ -70,10 +71,10 @@ def review_stats(rows):
             bands[b][0] += 1
             bands[b][1] += err
             high_conf_errors += err and conf >= 0.9
-    out = {"lines": n, "flagged": flagged, "rejected": rejected, "marked": flagged + rejected,
-           "marked_rate": round((flagged + rejected) / n, 4), "field_errors": errors, "errors_caught": caught,
-           "errors_among_marked": round(caught / (flagged + rejected), 4) if flagged + rejected else None,
-           "errors_among_unmarked": round((errors - caught) / (n - flagged - rejected), 4),
+    out = {"lines": n, "flagged": flagged, "rejected": rejected, "marked": marked_n,
+           "marked_rate": round(marked_n / n, 4), "field_errors": errors, "errors_caught": caught,
+           "errors_among_marked": round(caught / marked_n, 4) if marked_n else None,
+           "errors_among_unmarked": round((errors - caught) / (n - marked_n), 4),
            "by_reason": {k: {"lines": reasons[k], "field_errors": reason_err[k]} for k in sorted(reasons)}}
     if any(r["confidence"] is not None for r in rows):
         out["confidence_bands"] = {b: {"lines": v[0], "field_errors": v[1],

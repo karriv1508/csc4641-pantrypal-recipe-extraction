@@ -36,6 +36,7 @@ LINES = [
     ("1½ cups unsweetened almond milk (or any non-dairy milk)", "README example, a known mistake"),
     ("Preheat the oven to 350 degrees.", "not an ingredient: instruction (peer review)"),
     ("For the Streusel:", "not an ingredient: section heading"),
+    ("Salt and pepper:", "ends with a colon but names foods: an ingredient (code review)"),
     ("Click here to subscribe to our newsletter", "not an ingredient: page text"),
 ]
 MODELS = ["crf", "roberta"]

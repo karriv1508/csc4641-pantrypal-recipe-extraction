@@ -11,7 +11,8 @@ The tagger finds spans; these rules decide what they mean:
     saltiness"), and a note that makes the amount conditional ("plus more if the dough is sticky")
     or a line with many unlabeled words is flagged for review
   * a line with no food and no amount ("Preheat the oven to 350 degrees.") or a section heading
-    ("For the Streusel:") is not an ingredient: is_ingredient is false and every field is left empty
+    ("For the Streusel:") is not an ingredient: is_ingredient is false and every field is left empty;
+    the first kind stays flagged for review, in case it is a real line the tagger missed
 """
 import re
 from fractions import Fraction
@@ -278,23 +279,30 @@ def decode(words, tags, probs=None, text=None):
 
     reject = not_an_ingredient(rec["text"], sp)
     if reject:  # every extracted field is left empty; text, confidence and coverage are kept
+        # a line where the tagger found nothing stays flagged, so a real line it missed ("kosher salt")
+        # is shown to the user instead of disappearing; a section heading is not flagged
+        flag = reject == NO_FOOD_OR_AMOUNT
         rec.update(ingredient=None, food=None, quantity=None, unit=None, unit_text=None, package=None,
                    preparation=[], qualities=[], purpose=None, brand=[], alternatives=[], also=[], notes=[],
-                   conditions=[], optional=False, scalable=False, needs_review=False, review_reasons=[],
-                   is_ingredient=False, reject_reason=reject)
+                   conditions=[], optional=False, scalable=False, needs_review=flag,
+                   review_reasons=[reject] if flag else [], is_ingredient=False, reject_reason=reject)
     return rec
+
+
+NO_FOOD_OR_AMOUNT = "no food or amount found"
+SECTION_HEADING = "section heading"
 
 
 def not_an_ingredient(text, sp):
     """Why a line is not an ingredient line, or None if it is one. A section heading ends with a colon and
-    has no number ("For the Streusel:"); any other line needs a food or an amount ("2 cups" is kept and
-    flagged for review). The heading rule first asked for "no QUANTITY tag", but RoBERTa tags "For" in
-    "For the Streusel:" as a quantity, so it now looks for a digit instead."""
+    has no number and no food ("For the Streusel:"; "Salt and pepper:" is kept); any other line needs a
+    food or an amount ("2 cups" is kept and flagged for review). The heading rule first asked for "no
+    QUANTITY tag", but RoBERTa tags "For" in "For the Streusel:" as a quantity, so it looks for a digit."""
     types = {s[0] for s in sp}
-    if text.rstrip().endswith(":") and not re.search(r"\d", text):
-        return "section heading"
+    if text.rstrip().endswith(":") and not re.search(r"\d", text) and "FOOD" not in types:
+        return SECTION_HEADING
     if "FOOD" not in types and "QUANTITY" not in types:
-        return "no food or amount found"
+        return NO_FOOD_OR_AMOUNT
     return None
 
 

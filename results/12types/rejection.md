@@ -6,9 +6,9 @@ False rejects: real ingredient lines marked as not an ingredient.
 
 | Model | False accepts | Silent accepts | heading (false accepts) | instruction (false accepts) | page-text (false accepts) | recipe-card (false accepts) | False rejects, TASTEset test | False rejects, Pinch of Yum |
 |---|---|---|---|---|---|---|---|---|
-| rules | 203/209 (97.1%) | 175 (83.7%) | 25/29 | 17/17 | 150/152 | 11/11 | 0/824 | 0/151 |
-| crf | 111/209 (53.1%) | 12 (5.7%) | 12/29 | 12/17 | 79/152 | 8/11 | 1/824 | 0/151 |
-| roberta | 128/209 (61.2%) | 43 (20.6%) | 20/29 | 11/17 | 86/152 | 11/11 | 2/824 | 1/151 |
+| rules | 205/209 (98.1%) | 177 (84.7%) | 27/29 | 17/17 | 150/152 | 11/11 | 0/824 | 0/151 |
+| crf | 112/209 (53.6%) | 13 (6.2%) | 13/29 | 12/17 | 79/152 | 8/11 | 1/824 | 0/151 |
+| roberta | 129/209 (61.7%) | 43 (20.6%) | 21/29 | 11/17 | 86/152 | 11/11 | 2/824 | 1/151 |
 
 ## rules: non-ingredient lines kept as ingredients
 
@@ -48,6 +48,7 @@ False rejects: real ingredient lines marked as not an ingredient.
 - (page-text) Hot coffee!  →  coffee  (not flagged)
 - (page-text) A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!  →  apple
 - (page-text) It's what I'm doing every day right now, and it's my dream life.  →  It's what I'm doing every day right now  (not flagged)
+- (heading) The main ingredients here are shockingly basic:  →  main ingredients here  (not flagged)
 - (page-text) I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.  →  threw
 - (page-text) I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!  →  I've been packing  (not flagged)
 - (page-text) I also bring them for a car snack after school pick up.  →  also bring  (not flagged)
@@ -68,6 +69,7 @@ False rejects: real ingredient lines marked as not an ingredient.
 - (page-text) I find he sweet spot is about 10 minutes .  →  find he  (not flagged)
 - (page-text) You may find that your second batch gets a bit more puffy than your first.  →  may find  (not flagged)
 - (page-text) I typically fill the muffins 2/3 of the way full so they rise up nicely but don't completely spill over the top.  →  typically fill  (not flagged)
+- (heading) Like so:  →  so  (not flagged)
 - (page-text) Thanks for coming to my Ted Talk! 🙂  →  Thanks  (not flagged)
 - (recipe-card) 5 Stars 4 Stars 3 Stars 2 Stars 1 Star  →  Stars  (not flagged)
 - (recipe-card) 4.9 from 8 reviews  →  reviews  (not flagged)
@@ -248,6 +250,7 @@ False rejects: real ingredient lines marked as not an ingredient.
 - (page-text) Hot coffee!  →  coffee
 - (page-text) A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!  →  A warm
 - (page-text) It's what I'm doing every day right now, and it's my dream life.  →  what I'm doing every day right now
+- (heading) The main ingredients here are shockingly basic:  →  main ingredients here are shockingly basic:  (not flagged)
 - (page-text) I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.  →  brown sugar streusel on top
 - (page-text) I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!  →  I've been packing one of these in my girls ' lunchboxes almost every time we pack a cold lunch !
 - (page-text) My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.  →  kids honestly eat one of these
@@ -384,6 +387,7 @@ False rejects: real ingredient lines marked as not an ingredient.
 - (heading) Description  →  Description  (not flagged)
 - (page-text) These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!  →  apple streusel meal prep muffins
 - (heading) Ingredients  →  Ingredients  (not flagged)
+- (heading) For the Muffins:  →  Muffins
 - (heading) Instructions  →  Instructions  (not flagged)
 - (heading) Equipment  →  Equipment  (not flagged)
 - (page-text) Blender  →  Blender  (not flagged)

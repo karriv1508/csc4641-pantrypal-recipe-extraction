@@ -1,14 +1,14 @@
 {
  "rules": {
   "non_ingredient_lines": 209,
-  "false_accepts": 203,
-  "false_accept_rate": 0.9713,
-  "silent_accepts": 175,
-  "silent_accept_rate": 0.8373,
+  "false_accepts": 205,
+  "false_accept_rate": 0.9809,
+  "silent_accepts": 177,
+  "silent_accept_rate": 0.8469,
   "by_category": {
    "heading": {
     "lines": 29,
-    "false_accepts": 25
+    "false_accepts": 27
    },
    "instruction": {
     "lines": 17,
@@ -241,6 +241,12 @@
     "flagged": false
    },
    {
+    "category": "heading",
+    "text": "The main ingredients here are shockingly basic:",
+    "ingredient": "main ingredients here",
+    "flagged": false
+   },
+   {
     "category": "page-text",
     "text": "I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.",
     "ingredient": "threw",
@@ -358,6 +364,12 @@
     "category": "page-text",
     "text": "I typically fill the muffins 2/3 of the way full so they rise up nicely but don't completely spill over the top.",
     "ingredient": "typically fill",
+    "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "Like so:",
+    "ingredient": "so",
     "flagged": false
    },
    {
@@ -1260,14 +1272,14 @@
  },
  "crf": {
   "non_ingredient_lines": 209,
-  "false_accepts": 111,
-  "false_accept_rate": 0.5311,
-  "silent_accepts": 12,
-  "silent_accept_rate": 0.0574,
+  "false_accepts": 112,
+  "false_accept_rate": 0.5359,
+  "silent_accepts": 13,
+  "silent_accept_rate": 0.0622,
   "by_category": {
    "heading": {
     "lines": 29,
-    "false_accepts": 12
+    "false_accepts": 13
    },
    "instruction": {
     "lines": 17,
@@ -1438,6 +1450,12 @@
     "text": "It's what I'm doing every day right now, and it's my dream life.",
     "ingredient": "what I'm doing every day right now",
     "flagged": true
+   },
+   {
+    "category": "heading",
+    "text": "The main ingredients here are shockingly basic:",
+    "ingredient": "main ingredients here are shockingly basic:",
+    "flagged": false
    },
    {
     "category": "page-text",
@@ -1972,14 +1990,14 @@
  },
  "roberta": {
   "non_ingredient_lines": 209,
-  "false_accepts": 128,
-  "false_accept_rate": 0.6124,
+  "false_accepts": 129,
+  "false_accept_rate": 0.6172,
   "silent_accepts": 43,
   "silent_accept_rate": 0.2057,
   "by_category": {
    "heading": {
     "lines": 29,
-    "false_accepts": 20
+    "false_accepts": 21
    },
    "instruction": {
     "lines": 17,
@@ -2258,6 +2276,12 @@
     "text": "Ingredients",
     "ingredient": "Ingredients",
     "flagged": false
+   },
+   {
+    "category": "heading",
+    "text": "For the Muffins:",
+    "ingredient": "Muffins",
+    "flagged": true
    },
    {
     "category": "heading",
