@@ -97,3 +97,15 @@ def test_missing_model_gives_a_message_not_a_traceback(tmp_path):
     r = subprocess.run([sys.executable, "-W", "ignore", "predict.py", "--model", "roberta", "--model-path",
                         str(tmp_path / "none"), "2 eggs"], cwd=ROOT, capture_output=True, text=True, timeout=600)
     assert r.returncode == 1 and "Traceback" not in r.stderr and "--model crf" in r.stderr
+
+
+def test_output_is_utf8_even_where_the_default_is_not():
+    # on Windows, output sent to a pipe is cp1252 unless the program says otherwise; this forces that
+    # setting on any machine and checks the program still writes UTF-8 (it used to crash on the emoji)
+    import os
+    line = "not necessary, but chocolate chips are 👌🏼 (I don’t mind)"
+    r = subprocess.run([sys.executable, "-W", "ignore", "predict.py", "--model", "crf", "--format", "json", line],
+                       cwd=ROOT, capture_output=True, timeout=600, env={**os.environ, "PYTHONIOENCODING": "cp1252"})
+    assert r.returncode == 0, r.stderr.decode("utf-8", "replace")
+    assert json.loads(r.stdout.decode("utf-8"))["raw"] == line
+
