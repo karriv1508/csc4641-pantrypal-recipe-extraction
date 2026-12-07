@@ -173,6 +173,11 @@ def main():
     a = ap.parse_args()
     if a.json:
         a.format = "json"
+    # always write UTF-8: on Windows, output sent to a pipe or a file is otherwise cp1252, which cannot
+    # hold an emoji (the program crashed) and is not what JSON readers expect
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8")
 
     if a.url or a.html:
         title, page_lines = recipe_lines(a.url, a.html)
