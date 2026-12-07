@@ -56,6 +56,10 @@ def main():
         print("\n(no models/roberta-tasteset: evaluating the baselines only; see README, Saved RoBERTa model)")
     step("7. Evaluate on TASTEset test, unseen-line subset, and scraped cross-site set",
          ["scripts/evaluate_12types.py", "--models", *models])
+    step("7b. Non-ingredient input: lines from a recipe page that are not ingredients",
+         ["scripts/evaluate_rejection.py", "--models", *models])
+    step("7c. Review flag and confidence against field errors (from the saved predictions)",
+         ["scripts/evaluate_review.py"])
     step("8. Run the best available model over all scraped recipes",
          ["predict.py", "--model", models[-1], "--recipes", "data_processed/scraped_clean.jsonl",
           "--out", f"results/12types/scraped_predictions_{models[-1]}.jsonl"],

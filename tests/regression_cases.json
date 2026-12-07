@@ -1,0 +1,723 @@
+[
+ {
+  "line": "2 (15 oz) cans chickpeas, drained and rinsed",
+  "source": "peer review test 1 (README example)",
+  "crf": {
+   "tags": "[2]QTY ( [15]QTY [oz]UNIT ) [cans]UNIT [chickpeas]FOOD , [drained]PROCESS and [rinsed]PROCESS",
+   "ingredient": "chickpeas",
+   "quantity": {
+    "text": "2",
+    "value": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "can",
+   "package": {
+    "quantity": 15.0,
+    "unit": "ounce"
+   },
+   "preparation": [
+    "drained",
+    "rinsed"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "4 cans",
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.99,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[2]QTY ( [15]QTY [oz]UNIT ) [cans]UNIT [chickpeas]FOOD , [drained]PROCESS and [rinsed]PROCESS",
+   "ingredient": "chickpeas",
+   "quantity": {
+    "text": "2",
+    "value": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "can",
+   "package": {
+    "quantity": 15.0,
+    "unit": "ounce"
+   },
+   "preparation": [
+    "drained",
+    "rinsed"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "4 cans",
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.999,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "3/4 cup plain Greek yogurt, stirred until smooth",
+  "source": "peer review test 2",
+  "crf": {
+   "tags": "[3/4]QTY [cup]UNIT [plain Greek yogurt]FOOD , [stirred until smooth]PROCESS",
+   "ingredient": "plain Greek yogurt",
+   "quantity": {
+    "text": "3/4",
+    "value": 0.75,
+    "min": 0.75,
+    "max": 0.75,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [
+    "stirred until smooth"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "1 1/2 cups",
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.896,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[3/4]QTY [cup]UNIT [plain Greek yogurt]FOOD , [stirred until smooth]PROCESS",
+   "ingredient": "plain Greek yogurt",
+   "quantity": {
+    "text": "3/4",
+    "value": 0.75,
+    "min": 0.75,
+    "max": 0.75,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [
+    "stirred until smooth"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "1 1/2 cups",
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.982,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "1 to 2 tablespoons white miso (or tahini), depending on saltiness",
+  "source": "peer review test 3",
+  "crf": {
+   "tags": "[1 to 2]QTY [tablespoons]UNIT [white]COLOR [miso]FOOD ( or [tahini]FOOD ) , depending on saltiness",
+   "ingredient": "white miso",
+   "quantity": {
+    "text": "1 to 2",
+    "value": 1.5,
+    "min": 1.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "tablespoon",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [
+    "tahini"
+   ],
+   "also": [],
+   "notes": [
+    "depending on saltiness"
+   ],
+   "conditions": [
+    "depending on saltiness"
+   ],
+   "optional": false,
+   "scaled_x2": "2-4 tablespoons",
+   "coverage": 0.75,
+   "needs_review": true,
+   "review": [
+    "conditional"
+   ],
+   "confidence": 0.854,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[1 to 2]QTY [tablespoons]UNIT [white]COLOR [miso]FOOD ( or [tahini]FOOD ) , depending on saltiness",
+   "ingredient": "white miso",
+   "quantity": {
+    "text": "1 to 2",
+    "value": 1.5,
+    "min": 1.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "tablespoon",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [
+    "tahini"
+   ],
+   "also": [],
+   "notes": [
+    "depending on saltiness"
+   ],
+   "conditions": [
+    "depending on saltiness"
+   ],
+   "optional": false,
+   "scaled_x2": "2-4 tablespoons",
+   "coverage": 0.75,
+   "needs_review": true,
+   "review": [
+    "conditional"
+   ],
+   "confidence": 0.99,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "2 cups flour, plus more if the dough is sticky",
+  "source": "unlabeled condition",
+  "crf": {
+   "tags": "[2]QTY [cups]UNIT [flour]FOOD , plus [more if the dough]FOOD is sticky",
+   "ingredient": "flour",
+   "quantity": {
+    "text": "2",
+    "value": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "more if the dough"
+   ],
+   "notes": [
+    "is sticky"
+   ],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "4 cups",
+   "coverage": 0.75,
+   "needs_review": true,
+   "review": [
+    "low confidence"
+   ],
+   "confidence": 0.21,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[2]QTY [cups]UNIT [flour]FOOD , plus more if the dough is sticky",
+   "ingredient": "flour",
+   "quantity": {
+    "text": "2",
+    "value": 2.0,
+    "min": 2.0,
+    "max": 2.0,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [
+    "plus more if the dough is sticky"
+   ],
+   "conditions": [
+    "plus more if the dough is sticky"
+   ],
+   "optional": false,
+   "scaled_x2": "4 cups",
+   "coverage": 0.375,
+   "needs_review": true,
+   "review": [
+    "many unlabeled words",
+    "conditional"
+   ],
+   "confidence": 0.996,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "1 cup broth (use water if you don't have any)",
+  "source": "unlabeled substitute",
+  "crf": {
+   "tags": "[1]QTY [cup]UNIT [broth]FOOD ( use water if you don't have any )",
+   "ingredient": "broth",
+   "quantity": {
+    "text": "1",
+    "value": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [
+    "use water if you don't have any"
+   ],
+   "conditions": [
+    "use water if you don't have any"
+   ],
+   "optional": false,
+   "scaled_x2": "2 cups",
+   "coverage": 0.333,
+   "needs_review": true,
+   "review": [
+    "many unlabeled words",
+    "conditional"
+   ],
+   "confidence": 0.97,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[1]QTY [cup]UNIT [broth]FOOD ( use water if you don't have any )",
+   "ingredient": "broth",
+   "quantity": {
+    "text": "1",
+    "value": 1.0,
+    "min": 1.0,
+    "max": 1.0,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [
+    "use water if you don't have any"
+   ],
+   "conditions": [
+    "use water if you don't have any"
+   ],
+   "optional": false,
+   "scaled_x2": "2 cups",
+   "coverage": 0.333,
+   "needs_review": true,
+   "review": [
+    "many unlabeled words",
+    "conditional"
+   ],
+   "confidence": 0.997,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "salt and freshly ground black pepper, to taste",
+  "source": "README example",
+  "crf": {
+   "tags": "[salt]FOOD and [freshly ground]PROCESS [black]COLOR [pepper]FOOD , [to taste]QTY",
+   "ingredient": "salt",
+   "quantity": {
+    "text": "to taste",
+    "value": null,
+    "min": null,
+    "max": null,
+    "scalable": false
+   },
+   "unit": null,
+   "package": null,
+   "preparation": [
+    "freshly ground"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.81,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[salt]FOOD and [freshly ground]PROCESS [black]COLOR [pepper]FOOD , [to taste]QTY",
+   "ingredient": "salt",
+   "quantity": {
+    "text": "to taste",
+    "value": null,
+    "min": null,
+    "max": null,
+    "scalable": false
+   },
+   "unit": null,
+   "package": null,
+   "preparation": [
+    "freshly ground"
+   ],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.983,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "1½ cups unsweetened almond milk (or any non-dairy milk)",
+  "source": "README example, a known mistake",
+  "crf": {
+   "tags": "[1 1/2]QTY [cups]UNIT [unsweetened]TASTE [almond milk]FOOD ( or any non-dairy milk )",
+   "ingredient": "unsweetened almond milk",
+   "quantity": {
+    "text": "1 1/2",
+    "value": 1.5,
+    "min": 1.5,
+    "max": 1.5,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [
+    "or any non-dairy milk"
+   ],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "3 cups",
+   "coverage": 0.75,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.925,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[1 1/2]QTY [cups]UNIT [unsweetened]TASTE [almond milk]FOOD ( or any [non-dairy]FOOD milk )",
+   "ingredient": "unsweetened almond milk",
+   "quantity": {
+    "text": "1 1/2",
+    "value": 1.5,
+    "min": 1.5,
+    "max": 1.5,
+    "scalable": true
+   },
+   "unit": "cup",
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [
+    "non-dairy"
+   ],
+   "also": [],
+   "notes": [
+    "or any non-dairy milk"
+   ],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": "3 cups",
+   "coverage": 0.875,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.896,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "Preheat the oven to 350 degrees.",
+  "source": "not an ingredient: instruction (peer review)",
+  "crf": {
+   "tags": "[Preheat the]BRAND [oven to 350 degrees.]PROCESS",
+   "ingredient": null,
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
+   "confidence": 0.468,
+   "is_ingredient": false,
+   "reject_reason": "no food or amount found"
+  },
+  "roberta": {
+   "tags": "[Preheat the oven to 350 degrees]PROCESS .",
+   "ingredient": null,
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
+   "confidence": 0.238,
+   "is_ingredient": false,
+   "reject_reason": "no food or amount found"
+  }
+ },
+ {
+  "line": "For the Streusel:",
+  "source": "not an ingredient: section heading",
+  "crf": {
+   "tags": "[For the Streusel]BRAND :",
+   "ingredient": null,
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.696,
+   "is_ingredient": false,
+   "reject_reason": "section heading"
+  },
+  "roberta": {
+   "tags": "[For]QTY the Streusel :",
+   "ingredient": null,
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 0.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.523,
+   "is_ingredient": false,
+   "reject_reason": "section heading"
+  }
+ },
+ {
+  "line": "Salt and pepper:",
+  "source": "ends with a colon but names foods: an ingredient (code review)",
+  "crf": {
+   "tags": "[Salt]FOOD and [pepper]FOOD :",
+   "ingredient": "Salt",
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.95,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "[Salt]FOOD and [pepper]FOOD :",
+   "ingredient": "Salt",
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [
+    "pepper"
+   ],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": false,
+   "review": [],
+   "confidence": 0.993,
+   "is_ingredient": true,
+   "reject_reason": null
+  }
+ },
+ {
+  "line": "Click here to subscribe to our newsletter",
+  "source": "not an ingredient: page text",
+  "crf": {
+   "tags": "[Click here]BRAND [to subscribe to our newsletter]FOOD",
+   "ingredient": "to subscribe to our newsletter",
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [
+    "Click here"
+   ],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 1.0,
+   "needs_review": true,
+   "review": [
+    "low confidence"
+   ],
+   "confidence": 0.273,
+   "is_ingredient": true,
+   "reject_reason": null
+  },
+  "roberta": {
+   "tags": "Click here to subscribe to our newsletter",
+   "ingredient": null,
+   "quantity": null,
+   "unit": null,
+   "package": null,
+   "preparation": [],
+   "qualities": [],
+   "purpose": null,
+   "brand": [],
+   "alternatives": [],
+   "also": [],
+   "notes": [],
+   "conditions": [],
+   "optional": false,
+   "scaled_x2": null,
+   "coverage": 0.0,
+   "needs_review": true,
+   "review": [
+    "no food or amount found"
+   ],
+   "confidence": 0.104,
+   "is_ingredient": false,
+   "reject_reason": "no food or amount found"
+  }
+ }
+]

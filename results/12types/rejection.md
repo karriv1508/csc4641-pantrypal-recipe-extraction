@@ -1,0 +1,480 @@
+# Non-ingredient input
+
+False accepts: non-ingredient lines kept as ingredients (209 lines from a saved recipe page).
+Silent accepts: false accepts that are not even flagged for review.
+False rejects: real ingredient lines marked as not an ingredient.
+
+| Model | False accepts | Silent accepts | heading (false accepts) | instruction (false accepts) | page-text (false accepts) | recipe-card (false accepts) | False rejects, TASTEset test | False rejects, Pinch of Yum |
+|---|---|---|---|---|---|---|---|---|
+| rules | 205/209 (98.1%) | 177 (84.7%) | 27/29 | 17/17 | 150/152 | 11/11 | 0/824 | 0/151 |
+| crf | 112/209 (53.6%) | 13 (6.2%) | 13/29 | 12/17 | 79/152 | 8/11 | 1/824 | 0/151 |
+| roberta | 129/209 (61.7%) | 43 (20.6%) | 21/29 | 11/17 | 86/152 | 11/11 | 2/824 | 1/151 |
+
+## rules: non-ingredient lines kept as ingredients
+
+- (heading) Prep  →  Prep  (not flagged)
+- (instruction) Preheat the oven to 350 degrees.  →  Preheat  (not flagged)
+- (instruction) Spray a muffin tin with avocado oil.  →  Spray  (not flagged)
+- (heading) Blend  →  Blend  (not flagged)
+- (instruction) Add ingredients to the blender in order, but leave out the apples for now.  →  Add ingredients  (not flagged)
+- (instruction) Blend in short bursts until it starts to move (you may need to help it along initially).  →  Blend  (not flagged)
+- (instruction) Once it gets going, blend for 15-20 seconds, until mostly smooth.  →  Once  (not flagged)
+- (instruction) There should still be some flecks of texture, similar to a bran muffin batter.  →  There should still  (not flagged)
+- (instruction) Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.  →  Add
+- (heading) Streusel  →  Streusel  (not flagged)
+- (instruction) Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.  →  Mix  (not flagged)
+- (instruction) (The batter can rest for 10 minutes during this time.)  →  None
+- (heading) Assemble  →  Assemble  (not flagged)
+- (instruction) Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.  →  Pour batter  (not flagged)
+- (instruction) Add a spoonful of streusel on each one.  →  Add  (not flagged)
+- (instruction) (I typically get 16-17 muffins from this recipe, so I bake in two batches.)  →  None
+- (instruction) Bake for 16-18 minutes, until the tops spring back when gently pressed.  →  Bake  (not flagged)
+- (instruction) Cool for 10-15 minutes so they are easier to remove from the pan.  →  Cool  (not flagged)
+- (instruction) I love eating these warm with a shmear of butter!  →  love eating these  (not flagged)
+- (heading) Storing  →  Storing  (not flagged)
+- (instruction) I put them in a ziplock bag and keep them in the freezer or fridge.  →  put  (not flagged)
+- (instruction) To reheat, I pop them in the microwave for 30 seconds (from fridge) or 60 seconds (from frozen).  →  reheat
+- (page-text) Home  →  Home  (not flagged)
+- (page-text) Recipes  →  Recipes  (not flagged)
+- (page-text) Start Here  →  Start Here  (not flagged)
+- (heading) Apple Streusel Meal Prep Muffins  →  Apple Streusel Meal Prep Muffins  (not flagged)
+- (page-text) Super wholesome, loaded with streusel, and ideal for meal prep!  →  Super wholesome  (not flagged)
+- (page-text) My kids love them!  →  kids love  (not flagged)
+- (page-text) Published by Lindsay Ostrom on October 9, 2026  →  Published by Lindsay Ostrom  (not flagged)
+- (heading) These Are What I've Been Eating For Breakfast Every Day  →  These  (not flagged)
+- (page-text) YUM these little meal prep apple muffins have been such a treat for my mornings!  →  YUM these little meal prep apple muffins have been  (not flagged)
+- (page-text) Open windows!  →  Open windows  (not flagged)
+- (page-text) Crisp fall air!  →  Crisp fall air  (not flagged)
+- (page-text) Hot coffee!  →  coffee  (not flagged)
+- (page-text) A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!  →  apple
+- (page-text) It's what I'm doing every day right now, and it's my dream life.  →  It's what I'm doing every day right now  (not flagged)
+- (heading) The main ingredients here are shockingly basic:  →  main ingredients here  (not flagged)
+- (page-text) I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.  →  threw
+- (page-text) I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!  →  I've been packing  (not flagged)
+- (page-text) I also bring them for a car snack after school pick up.  →  also bring  (not flagged)
+- (page-text) My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.  →  kids honestly eat
+- (page-text) Hope you love them!  →  Hope  (not flagged)
+- (heading) Just Some Things I Tried and Have Opinions About  →  Just  (not flagged)
+- (page-text) I don't know that anyone cares about this, but I spend too much time thinking about these things.  →  don't know
+- (page-text) This recipe works best with Greek yogurt rather than regular yogurt!  →  recipe works best  (not flagged)
+- (page-text) It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.  →  gets
+- (page-text) You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.  →  want  (not flagged)
+- (page-text) They both absorb liquid in a different way.  →  They both absorb liquid  (not flagged)
+- (page-text) I just buy the Quaker old fashioned rolled oats!  →  just buy  (not flagged)
+- (page-text) I did try this with grating the apples, but I prefer just throwing them into the blender at the end of blending.  →  did try
+- (page-text) 1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.  →  It's easier
+- (page-text) Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!  →  Our previous muffin recipes similar  (not flagged)
+- (page-text) The streusel is optional – they're still pretty and delicious without!  →  streusel  (not flagged)
+- (page-text) The batter will bake differently the longer it sits!  →  batter  (not flagged)
+- (page-text) I find he sweet spot is about 10 minutes .  →  find he  (not flagged)
+- (page-text) You may find that your second batch gets a bit more puffy than your first.  →  may find  (not flagged)
+- (page-text) I typically fill the muffins 2/3 of the way full so they rise up nicely but don't completely spill over the top.  →  typically fill  (not flagged)
+- (heading) Like so:  →  so  (not flagged)
+- (page-text) Thanks for coming to my Ted Talk! 🙂  →  Thanks  (not flagged)
+- (recipe-card) 5 Stars 4 Stars 3 Stars 2 Stars 1 Star  →  Stars  (not flagged)
+- (recipe-card) 4.9 from 8 reviews  →  reviews  (not flagged)
+- (recipe-card) Author: Lindsay  →  Author  (not flagged)
+- (recipe-card) Total Time: 33 minutes  →  Total Time  (not flagged)
+- (recipe-card) Yield: 16 – 18 muffins 1 x  →  Yield  (not flagged)
+- (heading) Description  →  Description  (not flagged)
+- (page-text) These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!  →  These apple streusel meal prep muffins  (not flagged)
+- (heading) Ingredients  →  Ingredients  (not flagged)
+- (heading) Instructions  →  Instructions  (not flagged)
+- (heading) Equipment  →  Equipment  (not flagged)
+- (page-text) Blender  →  Blender  (not flagged)
+- (page-text) Muffin Pan  →  Muffin Pan  (not flagged)
+- (recipe-card) Prep Time: 15 minutes  →  Prep Time  (not flagged)
+- (recipe-card) Cook Time: 18 minutes  →  Cook Time  (not flagged)
+- (recipe-card) Category: Breakfast  →  Category  (not flagged)
+- (recipe-card) Method: Baking  →  Method  (not flagged)
+- (recipe-card) Cuisine: American  →  Cuisine  (not flagged)
+- (recipe-card) Keywords: apple muffins, apple streusel muffins, meal prep muffins  →  Keywords  (not flagged)
+- (heading) Did you make this recipe?  →  Did  (not flagged)
+- (page-text) I love hearing from you!  →  love hearing  (not flagged)
+- (page-text) Leave a comment or rating below!  →  Leave  (not flagged)
+- (heading) More WHolesome Fall Treats I Love  →  WHolesome Fall Treats  (not flagged)
+- (heading) Pastina Soup (Italian Penicillin)  →  Pastina Soup  (not flagged)
+- (heading) Fall Freezer Meals #2  →  Fall Freezer Meals  (not flagged)
+- (page-text) I'm Lindsay and I ♡ FOOD.  →  I'm Lindsay  (not flagged)
+- (page-text) I used to be a teacher, and now making food and writing about it online is my full-time job.  →  teacher
+- (page-text) I love talking with people about food, and I'm so glad you're here.  →  love talking
+- (page-text) Did you make a recipe?  →  Did  (not flagged)
+- (page-text) Tag @pinchofyum on Instagram so we can find you!  →  Tag  (not flagged)
+- (heading) Leave a Reply Cancel reply  →  Leave  (not flagged)
+- (page-text) Your email address will not be published.  →  email address
+- (page-text) Required fields are marked *  →  Required fields  (not flagged)
+- (page-text) Comment *  →  Comment  (not flagged)
+- (page-text) Name *  →  Name  (not flagged)
+- (page-text) Email *  →  Email  (not flagged)
+- (page-text) Website  →  Website  (not flagged)
+- (page-text) Sign me up for recipes, please!  →  Sign me up  (not flagged)
+- (page-text) All the food, right to your inbox (and a FREE ecookbook, too!).  →  All
+- (heading) 26 Comments  →  Comments  (not flagged)
+- (page-text) These are really good!  →  These  (not flagged)
+- (page-text) I don't own a blender so I used my food processor.  →  don't own  (not flagged)
+- (page-text) I flash frozen them on a cookie sheet,then stored in a freezer bag.  →  flash  (not flagged)
+- (page-text) The next day I put two frozen muffins in the microwave and heated on high for one minute and they were perfect with a smear of butter.  →  next day  (not flagged)
+- (page-text) Thanks for another great recipe!  →  Thanks  (not flagged)
+- (page-text) As expected given all your other great recipes, these were DELICIOUS and the whole family loved them!  →  expected given all
+- (page-text) My intention was to freeze some but I don't think they will last that long at my house.  →  intention was  (not flagged)
+- (page-text) Will definitely make again!  →  definitely make again  (not flagged)
+- (page-text) My vitamix didn't do a great job blending when I started with oats at the bottom.  →  vitamix didn't do  (not flagged)
+- (page-text) I'll add the liquid ingredients first next time.  →  I'll add  (not flagged)
+- (page-text) oh, that's a good note – for the liquids to go first!  →  oh  (not flagged)
+- (page-text) Just ordered the FULLSTAR chopper!  →  Just ordered  (not flagged)
+- (page-text) Thanks for the recommendation.  →  Thanks  (not flagged)
+- (page-text) So much faster to get dinner ready.  →  So much faster  (not flagged)
+- (page-text) Smooch!~!  →  Smooch  (not flagged)
+- (page-text) Easy and delicious!  →  Easy  (not flagged)
+- (page-text) I made them with my toddler and we gobbled them up.  →  made
+- (page-text) I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂  →  lowered  (not flagged)
+- (page-text) These are SO GOOD and soooo nice and easy cause of blending everything.  →  These  (not flagged)
+- (page-text) I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.  →  coconut sugar instead
+- (page-text) Definitely going on the repeat list!  →  Definitely going  (not flagged)
+- (page-text) Glad to hear you enjoyed them!  →  Glad  (not flagged)
+- (page-text) Thank you for yet another amazing POY recipe!!  →  Thank  (not flagged)
+- (page-text) Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.  →  Absolutely delicious  (not flagged)
+- (page-text) I ate two in a row straight out of the oven, so yummy.  →  ate  (not flagged)
+- (page-text) Can't wait to have one with my coffee in the morning and the rest will go in the freezer for a perfect breakfast-on-the-go for my daughter who has an hour bus ride to college very early.  →  Can't wait  (not flagged)
+- (page-text) I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.  →  I've made so many POY recipes now
+- (page-text) I don't have a Vitamix but this definitely didn't work in my super basic blender!  →  don't have  (not flagged)
+- (page-text) I ended up using my food processor with the oats first, then adding everything after.  →  ended up using  (not flagged)
+- (page-text) That worked great!  →  worked great  (not flagged)
+- (page-text) Oh, thank you for the notes on using the food processor!  →  Oh  (not flagged)
+- (page-text) I know others were interested in using it.  →  know others were interested  (not flagged)
+- (page-text) Delightful little fall recipe!  →  Delightful little fall recipe  (not flagged)
+- (page-text) Not too sweet, was great w my coffee this morning.  →  too sweet
+- (page-text) I used what apples I had on hand (gala)= 2.5 small ones.  →  what apples  (not flagged)
+- (page-text) My cupcake pan holds 12, so I used my mini pan w/ the extra batter and got 16 minis too.  →  cupcake pan holds
+- (page-text) (Cooked those for about 12 minutes along with the big ones).  →  None
+- (page-text) Glad you enjoyed them!  →  Glad  (not flagged)
+- (page-text) I would make these again.  →  would make these again  (not flagged)
+- (page-text) It was a little putzsy as I only have a mini blender, so I had to blend in batches.  →  was  (not flagged)
+- (page-text) I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).  →  swapped  (not flagged)
+- (page-text) Also added about .5 cup of oats to the topping to get an apple crisp topping.  →  Also  (not flagged)
+- (page-text) Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.  →  Would love  (not flagged)
+- (page-text) Love all your recipes and look forward to trying this!  →  Love all  (not flagged)
+- (page-text) Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.  →  Lauren
+- (page-text) My family still loved them and they were worth making.  →  family still loved  (not flagged)
+- (page-text) I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.  →  I'm guessing they would have been  (not flagged)
+- (page-text) I have applesauce on hand instead of fresh apples, would that work as a substitute?  →  have applesauce
+- (page-text) Also curious about applesauce, if it's getting blended already!  →  Also curious
+- (page-text) These are delicious!  →  These  (not flagged)
+- (page-text) I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.  →  didn't have  (not flagged)
+- (page-text) Otherwise followed the recipe as written.  →  Otherwise followed  (not flagged)
+- (page-text) Supper easy to make and everyone loved them.  →  Supper easy  (not flagged)
+- (page-text) Will definitely make these again.  →  definitely make these again  (not flagged)
+- (page-text) These look delicious!  →  These look delicious  (not flagged)
+- (page-text) Can you use sour cream instead of greek yoghurt?  →  sour cream instead  (not flagged)
+- (page-text) Thanks!  →  Thanks  (not flagged)
+- (page-text) Yes!  →  Yes  (not flagged)
+- (page-text) Could you use food processor instead of blender?  →  Could  (not flagged)
+- (page-text) Excited to try this!  →  Excited  (not flagged)
+- (page-text) I used a food processor and they came out great!  →  food processor  (not flagged)
+- (page-text) These sound delicious.  →  These sound delicious  (not flagged)
+- (page-text) You mentioned that you used brown sugar instead of maple syrup for this recipe.  →  mentioned  (not flagged)
+- (page-text) If I preferred to use maple syrup, what would be the recommended amount?  →  maple syrup
+- (page-text) I haven't tried it – I just went straight for the brown sugar to save some dollars. 🙂 And the flavor is delicious.  →  haven't tried  (not flagged)
+- (page-text) But I would like to try it, just so we know how it works with maple syrup.  →  would
+- (page-text) I will report back when I do!  →  report back  (not flagged)
+- (page-text) (I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)  →  maple syrup
+- (page-text) Why no Costco oats?  →  Why no Costco oats  (not flagged)
+- (page-text) Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.  →  Lindsay said  (not flagged)
+- (page-text) She also said quick oats do as well and that's why they're not recommended either.  →  She also said quick oats do  (not flagged)
+- (heading) Hi!  →  Hi  (not flagged)
+- (heading) I'm Lindsay.  →  I'm Lindsay  (not flagged)
+- (heading) Nice to Meet You!  →  Nice  (not flagged)
+- (page-text) I'm a former 4th grade teacher, now full time blogger.  →  I'm  (not flagged)
+- (page-text) My husband Bjork and I live in Minnesota.  →  husband Bjork  (not flagged)
+- (page-text) Favorite things include my camera, lake days, and dark chocolate.  →  things include  (not flagged)
+- (page-text) Learn More  →  Learn  (not flagged)
+- (page-text) signup for Email Updates  →  signup  (not flagged)
+- (page-text) Get a Free eCookbook with our top 25 recipes.  →  Get  (not flagged)
+- (heading) Follow our 10 Year journey to Blogging Full-time  →  Follow our  (not flagged)
+- (page-text) Get it Now Pinch of Yum Cookbook  →  Get  (not flagged)
+- (page-text) The eBook includes our most popular 25 recipes in a beautiful, easy to download format.  →  eBook includes our most popular  (not flagged)
+- (page-text) Enter your email and we'll send it right over!  →  Enter  (not flagged)
+- (heading) Pinch of Yum  →  Pinch  (not flagged)
+- (page-text) Blog  →  Blog  (not flagged)
+- (page-text) Recipe Index  →  Recipe Index  (not flagged)
+- (page-text) Blogging Resources  →  Blogging Resources  (not flagged)
+- (page-text) Income Reports  →  Income Reports  (not flagged)
+- (page-text) Sponsored Content  →  Sponsored Content  (not flagged)
+- (page-text) Media Mentions  →  Media Mentions  (not flagged)
+- (page-text) Contact  →  Contact  (not flagged)
+- (heading) Food & Recipes  →  Food  (not flagged)
+- (page-text) Sugar Free January  →  Sugar Free January  (not flagged)
+- (page-text) Freezer Meals 101  →  Freezer Meals  (not flagged)
+- (page-text) Quick and Easy Recipes  →  Quick  (not flagged)
+- (page-text) Instant Pot Recipes  →  Instant Pot Recipes  (not flagged)
+- (page-text) Pasta Recipes  →  Pasta Recipes  (not flagged)
+- (page-text) Vegan Recipes  →  Vegan Recipes  (not flagged)
+- (page-text) Soup Recipes  →  Soup Recipes  (not flagged)
+- (page-text) Taco Recipes  →  Taco Recipes  (not flagged)
+- (page-text) Meal Prep Recipes  →  Meal Prep Recipes  (not flagged)
+- (page-text) 2026 Pinch of Yum.  →  Yum  (not flagged)
+- (page-text) All Rights Reserved.  →  All Rights  (not flagged)
+- (page-text) A Raptive Partner Site.  →  Raptive Partner Site  (not flagged)
+- (heading) Our Other Brands  →  Our  (not flagged)
+- (page-text) Privacy Policy Terms  →  Privacy Policy Terms  (not flagged)
+
+## rules: ingredient lines marked as not an ingredient
+
+- none
+
+## crf: non-ingredient lines kept as ingredients
+
+- (heading) Prep  →  Prep
+- (instruction) Spray a muffin tin with avocado oil.  →  Spray a muffin tin with avocado oil.
+- (instruction) Add ingredients to the blender in order, but leave out the apples for now.  →  Add ingredients to the blender in order
+- (instruction) Blend in short bursts until it starts to move (you may need to help it along initially).  →  Blend in short bursts until it starts to move
+- (instruction) Once it gets going, blend for 15-20 seconds, until mostly smooth.  →  None
+- (instruction) There should still be some flecks of texture, similar to a bran muffin batter.  →  There should still be some flecks of texture
+- (instruction) Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.  →  apple
+- (heading) Streusel  →  Streusel  (not flagged)
+- (instruction) Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.  →  streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork
+- (heading) Assemble  →  Assemble
+- (instruction) Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.  →  muffin tin – filling
+- (instruction) Add a spoonful of streusel on each one.  →  spoonful of streusel on each one.
+- (instruction) Bake for 16-18 minutes, until the tops spring back when gently pressed.  →  None
+- (instruction) Cool for 10-15 minutes so they are easier to remove from the pan.  →  so they are easier to remove from the pan
+- (heading) Storing  →  Storing  (not flagged)
+- (instruction) I put them in a ziplock bag and keep them in the freezer or fridge.  →  fridge.
+- (page-text) Home  →  Home  (not flagged)
+- (page-text) About  →  About
+- (page-text) Recipes  →  Recipes  (not flagged)
+- (heading) Apple Streusel Meal Prep Muffins  →  Apple
+- (page-text) Published by Lindsay Ostrom on October 9, 2026  →  None
+- (page-text) YUM these little meal prep apple muffins have been such a treat for my mornings!  →  YUM these little meal prep apple muffins have been such a treat
+- (page-text) Crisp fall air!  →  Crisp fall air !
+- (page-text) Hot coffee!  →  coffee
+- (page-text) A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!  →  A warm
+- (page-text) It's what I'm doing every day right now, and it's my dream life.  →  what I'm doing every day right now
+- (heading) The main ingredients here are shockingly basic:  →  main ingredients here are shockingly basic:  (not flagged)
+- (page-text) I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.  →  brown sugar streusel on top
+- (page-text) I've been packing one of these in my girls' lunchboxes almost every time we pack a cold lunch!  →  I've been packing one of these in my girls ' lunchboxes almost every time we pack a cold lunch !
+- (page-text) My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.  →  kids honestly eat one of these
+- (page-text) I don't know that anyone cares about this, but I spend too much time thinking about these things.  →  that anyone cares about this
+- (page-text) This recipe works best with Greek yogurt rather than regular yogurt!  →  This recipe works best with Greek yogurt rather than regular yogurt !
+- (page-text) It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.  →  whereas regular yogurt
+- (page-text) You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.  →  rolled old fashioned oats for this one – don't use the Costco sprouted oats
+- (page-text) They both absorb liquid in a different way.  →  They both absorb liquid in a different way.
+- (page-text) I just buy the Quaker old fashioned rolled oats!  →  rolled oats !
+- (page-text) I did try this with grating the apples, but I prefer just throwing them into the blender at the end of blending.  →  I did try this with grating the apples
+- (page-text) 1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.  →  better rise with the apples being more incorporated.
+- (page-text) Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!  →  muffin recipes similar to this have used maple syrup
+- (page-text) The streusel is optional – they're still pretty and delicious without!  →  streusel
+- (page-text) I find he sweet spot is about 10 minutes .  →  None
+- (page-text) Thanks for coming to my Ted Talk! 🙂  →  None
+- (recipe-card) 5 Stars 4 Stars 3 Stars 2 Stars 1 Star  →  Star
+- (recipe-card) 4.9 from 8 reviews  →  reviews
+- (recipe-card) Total Time: 33 minutes  →  minutes
+- (recipe-card) Yield: 16 – 18 muffins 1 x  →  x
+- (heading) Description  →  Description  (not flagged)
+- (page-text) These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!  →  apple streusel meal prep muffins are super wholesome
+- (heading) Ingredients  →  Ingredients
+- (heading) Instructions  →  Instructions
+- (heading) Equipment  →  Equipment  (not flagged)
+- (page-text) Blender  →  Blender
+- (recipe-card) Prep Time: 15 minutes  →  None
+- (recipe-card) Cook Time: 18 minutes  →  minutes
+- (recipe-card) Method: Baking  →  Baking
+- (recipe-card) Keywords: apple muffins, apple streusel muffins, meal prep muffins  →  apple muffins  (not flagged)
+- (page-text) Leave a comment or rating below!  →  comment
+- (heading) Pastina Soup (Italian Penicillin)  →  Pastina Soup
+- (page-text) I love talking with people about food, and I'm so glad you're here.  →  talking with people about food
+- (page-text) Tag @pinchofyum on Instagram so we can find you!  →  pinchofyum on Instagram so we
+- (page-text) Comment *  →  Comment
+- (page-text) Name *  →  Name
+- (page-text) Sign me up for recipes, please!  →  Sign me up
+- (page-text) All the food, right to your inbox (and a FREE ecookbook, too!).  →  food
+- (heading) 26 Comments  →  Comments  (not flagged)
+- (page-text) I flash frozen them on a cookie sheet,then stored in a freezer bag.  →  them on a cookie sheet  (not flagged)
+- (page-text) The next day I put two frozen muffins in the microwave and heated on high for one minute and they were perfect with a smear of butter.  →  they were perfect with a smear of butter.
+- (page-text) My vitamix didn't do a great job blending when I started with oats at the bottom.  →  My vitamix didn't do a great job blending when
+- (page-text) I'll add the liquid ingredients first next time.  →  I'll add the liquid ingredients first next time.
+- (page-text) oh, that's a good note – for the liquids to go first!  →  oh
+- (page-text) I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂  →  sugar
+- (page-text) I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.  →  coconut sugar instead of brown
+- (page-text) Glad to hear you enjoyed them!  →  Glad to hear you enjoyed them !
+- (page-text) Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.  →  Greek Yogurt
+- (page-text) Can't wait to have one with my coffee in the morning and the rest will go in the freezer for a perfect breakfast-on-the-go for my daughter who has an hour bus ride to college very early.  →  Can't wait to have one with my coffee in the morning
+- (page-text) I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.  →  I've made so many POY recipes now
+- (page-text) I don't have a Vitamix but this definitely didn't work in my super basic blender!  →  a Vitamix but this definitely didn't work in my super basic blender !
+- (page-text) I ended up using my food processor with the oats first, then adding everything after.  →  up using my food processor with the oats first
+- (page-text) That worked great!  →  That worked great !
+- (page-text) Oh, thank you for the notes on using the food processor!  →  Oh
+- (page-text) Not too sweet, was great w my coffee this morning.  →  was great w my coffee this morning.
+- (page-text) I used what apples I had on hand (gala)= 2.5 small ones.  →  what apples I had on hand
+- (page-text) Glad you enjoyed them!  →  Glad you enjoyed them !
+- (page-text) It was a little putzsy as I only have a mini blender, so I had to blend in batches.  →  blender
+- (page-text) I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).  →  the oats for oat flour I already had and didn't check my ratio so it made a few more muffins
+- (page-text) Also added about .5 cup of oats to the topping to get an apple crisp topping.  →  of oats to the topping to get an apple crisp topping.
+- (page-text) Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.  →  love to know why you don't recommend the Costco sprouted oats
+- (page-text) Love all your recipes and look forward to trying this!  →  look forward
+- (page-text) Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.  →  Lauren
+- (page-text) I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.  →  rolled oats because they were maybe slightly tough
+- (page-text) I have applesauce on hand instead of fresh apples, would that work as a substitute?  →  have applesauce on hand instead
+- (page-text) Also curious about applesauce, if it's getting blended already!  →  about applesauce
+- (page-text) I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.  →  Greek yogurt so I added some cottage cheese
+- (page-text) Can you use sour cream instead of greek yoghurt?  →  sour cream instead of greek yoghurt ?  (not flagged)
+- (page-text) Excited to try this!  →  Excited to try this !
+- (page-text) I used a food processor and they came out great!  →  they came out great !
+- (page-text) You mentioned that you used brown sugar instead of maple syrup for this recipe.  →  You mentioned that you used brown sugar instead of maple syrup
+- (page-text) If I preferred to use maple syrup, what would be the recommended amount?  →  maple syrup
+- (page-text) I haven't tried it – I just went straight for the brown sugar to save some dollars. 🙂 And the flavor is delicious.  →  brown sugar to save some dollars
+- (page-text) (I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)  →  maple syrup
+- (page-text) Why no Costco oats?  →  Why no Costco oats ?
+- (page-text) Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.  →  Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.
+- (page-text) She also said quick oats do as well and that's why they're not recommended either.  →  She also said quick oats do
+- (page-text) I'm a former 4th grade teacher, now full time blogger.  →  th grade teacher
+- (page-text) My husband Bjork and I live in Minnesota.  →  live in Minnesota.
+- (page-text) Favorite things include my camera, lake days, and dark chocolate.  →  dark chocolate.
+- (heading) Pinch of Yum  →  Yum
+- (page-text) Blog  →  Blog  (not flagged)
+- (page-text) Pasta Recipes  →  Pasta Recipes
+- (page-text) Vegan Recipes  →  Vegan Recipes  (not flagged)
+- (page-text) Meal Prep Recipes  →  Meal Prep Recipes
+- (page-text) 2026 Pinch of Yum.  →  None
+
+## crf: ingredient lines marked as not an ingredient
+
+- m&ms  (no food or amount found)
+
+## roberta: non-ingredient lines kept as ingredients
+
+- (heading) Prep  →  Prep  (not flagged)
+- (instruction) Spray a muffin tin with avocado oil.  →  Spray a muffin tin with avocado oil
+- (heading) Blend  →  Blend  (not flagged)
+- (instruction) Once it gets going, blend for 15-20 seconds, until mostly smooth.  →  None
+- (instruction) There should still be some flecks of texture, similar to a bran muffin batter.  →  a bran muffin batter
+- (instruction) Add the apple chunks; blend again for 15-20 seconds until they are worked into the batter in small flecks.  →  apple chunks
+- (heading) Streusel  →  Streusel  (not flagged)
+- (instruction) Mix the streusel ingredients in a small bowl until it resembles small pebbles – I start with a fork, and then mix with my hands.  →  streusel ingredients
+- (heading) Assemble  →  Assemble  (not flagged)
+- (instruction) Pour batter in the muffin tin – filling each cup 2/3 of the way full, but not all the way to the top.  →  Pour batter in the muffin tin
+- (instruction) Add a spoonful of streusel on each one.  →  streusel
+- (instruction) (I typically get 16-17 muffins from this recipe, so I bake in two batches.)  →  None
+- (instruction) Bake for 16-18 minutes, until the tops spring back when gently pressed.  →  None
+- (instruction) Cool for 10-15 minutes so they are easier to remove from the pan.  →  None
+- (heading) Storing  →  Storing  (not flagged)
+- (instruction) To reheat, I pop them in the microwave for 30 seconds (from fridge) or 60 seconds (from frozen).  →  None
+- (page-text) Home  →  Home  (not flagged)
+- (page-text) About  →  About  (not flagged)
+- (page-text) Recipes  →  Recipes  (not flagged)
+- (heading) Apple Streusel Meal Prep Muffins  →  Meal Prep Muffins  (not flagged)
+- (page-text) YUM these little meal prep apple muffins have been such a treat for my mornings!  →  meal prep apple muffins
+- (page-text) Open windows!  →  None
+- (page-text) Crisp fall air!  →  fall air
+- (page-text) Hot coffee!  →  coffee  (not flagged)
+- (page-text) A warm, streusely, lightly cinnamony apple muffin with tons of wholesome stuff in it and a generous pat of butter on top!  →  cinnamony apple muffin
+- (page-text) I threw some brown sugar streusel on top, because streusel increases my interest in any muffin by about 500%.  →  brown sugar streusel
+- (page-text) My kids honestly eat one of these (or these pumpkin ones , or these zucchini ones ) once a day at this point.  →  kids
+- (heading) Just Some Things I Tried and Have Opinions About  →  None
+- (page-text) This recipe works best with Greek yogurt rather than regular yogurt!  →  Greek yogurt
+- (page-text) It gets more evenly brown and has a nice rise like you see in the pictures, whereas regular yogurt is wetter and makes the batter more dense.  →  regular yogurt
+- (page-text) You want rolled old fashioned oats for this one – don't use the Costco sprouted oats, and do not use quick oats.  →  sprouted oats
+- (page-text) I just buy the Quaker old fashioned rolled oats!  →  rolled oats  (not flagged)
+- (page-text) 1) It's easier, and 2) I felt like the muffins got a better rise with the apples being more incorporated.  →  None
+- (page-text) Our previous muffin recipes similar to this have used maple syrup, but it gets really expensive to use that much real maple syrup, so I switched to brown sugar for this one!  →  muffin recipes
+- (page-text) The streusel is optional – they're still pretty and delicious without!  →  streusel
+- (page-text) The batter will bake differently the longer it sits!  →  batter
+- (recipe-card) 5 Stars 4 Stars 3 Stars 2 Stars 1 Star  →  Stars
+- (recipe-card) 4.9 from 8 reviews  →  from
+- (recipe-card) Author: Lindsay  →  Author  (not flagged)
+- (recipe-card) Total Time: 33 minutes  →  Total
+- (recipe-card) Yield: 16 – 18 muffins 1 x  →  muffins  (not flagged)
+- (heading) Description  →  Description  (not flagged)
+- (page-text) These apple streusel meal prep muffins are super wholesome, loaded with streusel, and ideal for prepping ahead!  →  apple streusel meal prep muffins
+- (heading) Ingredients  →  Ingredients  (not flagged)
+- (heading) For the Muffins:  →  Muffins
+- (heading) Instructions  →  Instructions  (not flagged)
+- (heading) Equipment  →  Equipment  (not flagged)
+- (page-text) Blender  →  Blender  (not flagged)
+- (page-text) Muffin Pan  →  Muffin Pan  (not flagged)
+- (recipe-card) Prep Time: 15 minutes  →  Prep Time  (not flagged)
+- (recipe-card) Cook Time: 18 minutes  →  Cook Time  (not flagged)
+- (recipe-card) Category: Breakfast  →  Category  (not flagged)
+- (recipe-card) Method: Baking  →  Method
+- (recipe-card) Cuisine: American  →  Cuisine  (not flagged)
+- (recipe-card) Keywords: apple muffins, apple streusel muffins, meal prep muffins  →  Keywords
+- (heading) More WHolesome Fall Treats I Love  →  Fall Treats  (not flagged)
+- (heading) Pastina Soup (Italian Penicillin)  →  Pastina Soup  (not flagged)
+- (heading) Fall Freezer Meals #2  →  Fall Freezer  (not flagged)
+- (page-text) I'm Lindsay and I ♡ FOOD.  →  Lindsay
+- (page-text) Your email address will not be published.  →  email address
+- (page-text) Required fields are marked *  →  Required
+- (page-text) Comment *  →  Comment
+- (page-text) Name *  →  Name  (not flagged)
+- (page-text) Email *  →  Email
+- (page-text) Website  →  Website  (not flagged)
+- (page-text) Sign me up for recipes, please!  →  None
+- (page-text) All the food, right to your inbox (and a FREE ecookbook, too!).  →  food
+- (heading) 26 Comments  →  Comments  (not flagged)
+- (page-text) As expected given all your other great recipes, these were DELICIOUS and the whole family loved them!  →  None
+- (page-text) My vitamix didn't do a great job blending when I started with oats at the bottom.  →  vitamix
+- (page-text) Just ordered the FULLSTAR chopper!  →  None
+- (page-text) So much faster to get dinner ready.  →  None
+- (page-text) Smooch!~!  →  Smooch
+- (page-text) I lowered the sugar to 1/2c and baked the extra batter into mini muffins that cooked in 12 minutes 🙂  →  None
+- (page-text) I used coconut sugar instead of brown, and gala apples instead of honeycrisp cause it's what I had on hand, and they turned out amazing.  →  coconut sugar
+- (page-text) Definitely going on the repeat list!  →  None
+- (page-text) Thank you for yet another amazing POY recipe!!  →  POY recipe
+- (page-text) Absolutely delicious!Followed the recipe almost exactly, except I had to sub 0% Greek Yogurt for the whole milk version as that's all I have.  →  Greek Yogurt
+- (page-text) I've made so many POY recipes now (made the Apple Crisp for dessert today too) they never fail, are always delicious and the whole family (fussy husband, two teens, a tween…and occasionally a 5yr old Labrador) love them.  →  POY recipes
+- (page-text) Delightful little fall recipe!  →  fall recipe  (not flagged)
+- (page-text) I used what apples I had on hand (gala)= 2.5 small ones.  →  None
+- (page-text) My cupcake pan holds 12, so I used my mini pan w/ the extra batter and got 16 minis too.  →  cupcake pan
+- (page-text) I swapped the oats for oat flour I already had and didn't check my ratio so it made a few more muffins (3.5 cups oats = roughly 2.67 cups oat flour).  →  oat flour
+- (page-text) Also added about .5 cup of oats to the topping to get an apple crisp topping.  →  oats
+- (page-text) Would love to know why you don't recommend the Costco sprouted oats, that's almost all we use.  →  sprouted oats
+- (page-text) Lauren, I just wanted to let you know my family made these with the Costco sprouted oats because that's what we had on hand and we were impatient.  →  Lauren
+- (page-text) I'm guessing they would have been a little softer with old-fashioned rolled oats because they were maybe slightly tough, BUT it really wasn't an issue for us.  →  old-fashioned rolled oats
+- (page-text) I have applesauce on hand instead of fresh apples, would that work as a substitute?  →  applesauce
+- (page-text) Also curious about applesauce, if it's getting blended already!  →  applesauce
+- (page-text) I didn't have a full cup of Greek yogurt so I added some cottage cheese and sour cream to make 1 cup.  →  Greek yogurt
+- (page-text) Supper easy to make and everyone loved them.  →  Supper
+- (page-text) Can you use sour cream instead of greek yoghurt?  →  sour cream
+- (page-text) Thanks!  →  Thanks
+- (page-text) You mentioned that you used brown sugar instead of maple syrup for this recipe.  →  brown sugar
+- (page-text) If I preferred to use maple syrup, what would be the recommended amount?  →  maple syrup
+- (page-text) But I would like to try it, just so we know how it works with maple syrup.  →  maple syrup
+- (page-text) (I have several muffins in this same style and they use between 1/2 cup and 3/4 cup maple syrup, but I don't want to confirm that for this one until I know for sure.)  →  maple syrup
+- (page-text) Why no Costco oats?  →  oats
+- (page-text) Lindsay said in the article that the Costco sprouted oats aren't recommended because they absorb liquid a different way.  →  Lindsay
+- (page-text) She also said quick oats do as well and that's why they're not recommended either.  →  quick oats
+- (heading) Hi!  →  None
+- (heading) I'm Lindsay.  →  Lindsay
+- (page-text) I'm a former 4th grade teacher, now full time blogger.  →  None
+- (page-text) Favorite things include my camera, lake days, and dark chocolate.  →  dark chocolate
+- (page-text) Learn More  →  None
+- (page-text) Get a Free eCookbook with our top 25 recipes.  →  eCookbook
+- (heading) Follow our 10 Year journey to Blogging Full-time  →  None
+- (page-text) Get it Now Pinch of Yum Cookbook  →  Cookbook
+- (heading) Pinch of Yum  →  Yum  (not flagged)
+- (page-text) Blog  →  Blog  (not flagged)
+- (page-text) Recipe Index  →  Recipe Index  (not flagged)
+- (page-text) Blogging Resources  →  Blogging Resources  (not flagged)
+- (page-text) Income Reports  →  Income Reports  (not flagged)
+- (page-text) Sponsored Content  →  Sponsored Content
+- (page-text) Media Mentions  →  Media Mentions  (not flagged)
+- (page-text) Contact  →  Contact  (not flagged)
+- (heading) Food & Recipes  →  Food & Recipes
+- (page-text) Sugar Free January  →  Sugar Free
+- (page-text) Freezer Meals 101  →  Freezer
+- (page-text) Quick and Easy Recipes  →  Quick
+- (page-text) Instant Pot Recipes  →  Instant Pot Recipes  (not flagged)
+- (page-text) Pasta Recipes  →  Pasta Recipes  (not flagged)
+- (page-text) Vegan Recipes  →  Vegan Recipes  (not flagged)
+- (page-text) Soup Recipes  →  Soup Recipes  (not flagged)
+- (page-text) Taco Recipes  →  Taco Recipes  (not flagged)
+- (page-text) Meal Prep Recipes  →  Meal Prep Recipes  (not flagged)
+- (page-text) 2026 Pinch of Yum.  →  None
+- (page-text) All Rights Reserved.  →  All
+- (page-text) Privacy Policy Terms  →  Privacy Policy Terms
+
+## roberta: ingredient lines marked as not an ingredient
+
+- kosher salt  (no food or amount found)
+- 4 ice cubes  (no food or amount found)
+- your favorite bread for dunking! essential.  (no food or amount found)
